@@ -1,0 +1,118 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "password": "password",
+      "role": "patient"
+    },
+    {
+      "id": "h1_admin",
+      "name": "City General Admin",
+      "email": "admin@citygeneral.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h1"
+    },
+    {
+      "id": "u_eff1e27f",
+      "name": "Samruddhi",
+      "email": "samruddhilad2005@gmail.com",
+      "password": "N@mrata#25",
+      "role": "patient"
+    },
+    {
+      "id": "u_1c3ed49f",
+      "name": "khushali",
+      "email": "khushalidukhande@gmail.com",
+      "password": "khushali@123",
+      "role": "patient"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "h1",
+      "name": "City General Hospital",
+      "location": "Downtown Metro",
+      "specialties": [
+        "Emergency",
+        "Cardiology",
+        "Neurology"
+      ],
+      "beds": {
+        "icu": {
+          "total": 20,
+          "occupied": 18
+        },
+        "general": {
+          "total": 100,
+          "occupied": 85
+        }
+      },
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "distance": "2.4 km"
+    },
+    {
+      "id": "h2",
+      "name": "Mercy Care Center",
+      "location": "Westside",
+      "specialties": [
+        "Pediatrics",
+        "Orthopedics",
+        "Emergency"
+      ],
+      "beds": {
+        "icu": {
+          "total": 10,
+          "occupied": 9
+        },
+        "general": {
+          "total": 50,
+          "occupied": 20
+        }
+      },
+      "latitude": 40.73,
+      "longitude": -74.015,
+      "distance": "5.1 km"
+    },
+    {
+      "id": "h3",
+      "name": "St. Luke's Advanced Care",
+      "location": "North Hills",
+      "specialties": [
+        "Oncology",
+        "Radiology",
+        "Surgery",
+        "Emergency"
+      ],
+      "beds": {
+        "icu": {
+          "total": 30,
+          "occupied": 10
+        },
+        "general": {
+          "total": 150,
+          "occupied": 90
+        }
+      },
+      "latitude": 40.75,
+      "longitude": -73.98,
+      "distance": "7.8 km"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "a1",
+      "patientId": "u1",
+      "patientName": "Jane Doe",
+      "hospitalId": "h1",
+      "hospitalName": "City General Hospital",
+      "date": "2026-04-01",
+      "time": "10:00 AM",
+      "reason": "Chest Pain Assessment",
+      "status": "accepted"
+    }
+  ]
+}

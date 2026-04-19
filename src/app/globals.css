@@ -1,0 +1,260 @@
+/* Fonts loaded via next/font/google in layout.tsx */
+
+:root {
+  /* === BRAND PALETTE — Midnight Teal × Gold === */
+  --brand-50:  #f0fdfb;
+  --brand-100: #ccfbf4;
+  --brand-200: #99f6e8;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+  --brand-950: #042f2e;
+
+  --gold-400: #fbbf24;
+  --gold-500: #f59e0b;
+  --gold-600: #d97706;
+
+  --rose-400: #fb7185;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+
+  /* === LIGHT THEME === */
+  --background:               #f8fffe;
+  --surface:                  #ffffff;
+  --surface_container_lowest: #ffffff;
+  --surface_container_low:    #f0fdfb;
+  --surface_container:        #d9f5f2;
+  --surface_container_high:   #b2ede8;
+  --surface_container_highest:#80e0d9;
+  --inverse_surface:          #0d2c2a;
+  --inverse_on_surface:       #e8faf9;
+
+  --on_background:            #042322;
+  --on_surface:               #0a2a28;
+  --on_surface_variant:       #3d6561;
+
+  --primary:                  #0d9488;
+  --primary_container:        #14b8a6;
+  --on_primary:               #ffffff;
+  --on_primary_container:     #f0fdfb;
+
+  --secondary:                #0f766e;
+  --on_secondary:             #ffffff;
+
+  --accent:                   #f59e0b;
+  --on_accent:                #1c0a00;
+
+  --tertiary:                 #0d9488;
+  --on_tertiary:              #ffffff;
+
+  --error:                    #e11d48;
+  --on_error:                 #ffffff;
+
+  --outline:                  #6da09b;
+  --outline_variant:          #b2e4e0;
+
+  --sidebar-bg:               #0d2c2a;
+  --sidebar-fg:               #e8faf9;
+  --sidebar-active:           rgba(20, 184, 166, 0.25);
+  --sidebar-hover:            rgba(255,255,255,0.06);
+
+  /* Shadows */
+  --shadow-sm:      0 1px 3px rgba(4,35,34,0.08), 0 1px 2px rgba(4,35,34,0.06);
+  --shadow-md:      0 4px 16px rgba(4,35,34,0.10), 0 2px 6px rgba(4,35,34,0.06);
+  --shadow-lg:      0 20px 48px rgba(4,35,34,0.12), 0 8px 20px rgba(4,35,34,0.06);
+  --shadow-ambient: 0 20px 40px rgba(4,35,34,0.08);
+
+  /* Radii */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* Gradients */
+  --gradient-brand:     linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #2dd4bf 100%);
+  --gradient-brand-alt: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --gradient-gold:      linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  --gradient-hero:      linear-gradient(135deg, #042f2e 0%, #0f766e 40%, #0d9488 100%);
+  --gradient-glass:     linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  --gradient-main:      var(--gradient-brand);
+
+  /* Typography */
+  --font-family-display: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-family-body:    var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-theme='dark'] {
+  --background:               #020f0e;
+  --surface:                  #051a19;
+  --surface_container_lowest: #061d1c;
+  --surface_container_low:    #0a2826;
+  --surface_container:        #0f3330;
+  --surface_container_high:   #153d3a;
+  --surface_container_highest:#1b4845;
+  --inverse_surface:          #ccfbf4;
+  --inverse_on_surface:       #042f2e;
+
+  --on_background:            #a7f3ec;
+  --on_surface:               #ccfbf4;
+  --on_surface_variant:       #5eead4;
+
+  --primary:                  #2dd4bf;
+  --primary_container:        #0d9488;
+  --on_primary:               #042f2e;
+  --on_primary_container:     #f0fdfb;
+
+  --secondary:                #5eead4;
+  --on_secondary:             #042f2e;
+
+  --accent:                   #fbbf24;
+  --on_accent:                #1c0a00;
+
+  --tertiary:                 #2dd4bf;
+  --on_tertiary:              #042f2e;
+
+  --on_surface:               #ccfbf4;
+  --on_surface_variant:       #5eead4;
+  --inverse_on_surface:       #020f0e;
+
+  --outline:                  #2d7a74;
+  --outline_variant:          #134e4a;
+
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:      0 4px 16px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-lg:      0 20px 48px rgba(0,0,0,0.60), 0 8px 20px rgba(0,0,0,0.4);
+  --shadow-ambient: 0 20px 40px rgba(0,0,0,0.35);
+
+  --sidebar-bg:     #000e0d;
+  --sidebar-fg:     #99f6e8;
+  --sidebar-active: rgba(45, 212, 191, 0.15);
+  --sidebar-hover:  rgba(255,255,255,0.04);
+
+  --gradient-brand:     linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%);
+  --gradient-brand-alt: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+  --gradient-gold:      linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+  --gradient-hero:      linear-gradient(135deg, #000e0d 0%, #042f2e 50%, #0f766e 100%);
+  --gradient-main:      var(--gradient-brand);
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--on_background);
+  font-family: var(--font-family-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-family-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ===================== LAYOUT ===================== */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 48px 52px;
+  background-color: var(--background);
+  transition: all 0.3s ease;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 24px 20px;
+    padding-bottom: 100px;
+  }
+}
+
+/* ===================== UTILITIES ===================== */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+[data-theme='light'] .glass {
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(13,148,136,0.12);
+}
+
+/* Animated gradient background blob */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, -30px) scale(1.08); }
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--outline_variant);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ===================== FOCUS RING ===================== */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ===================== SELECTION ===================== */
+::selection {
+  background: color-mix(in srgb, var(--primary) 25%, transparent);
+  color: var(--on_surface);
+}
