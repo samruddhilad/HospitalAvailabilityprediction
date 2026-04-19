@@ -1,113 +1,134 @@
 .page {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
+  padding: 4rem 1.5rem;
 }
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--outline_variant);
-  border-radius: var(--radius-lg);
-  padding: 40px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: 2.5rem;
+  padding: 4rem;
+  box-shadow: var(--shadow-bloom);
 }
 
 .header {
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--outline_variant);
-  padding-bottom: 24px;
+  margin-bottom: 3.5rem;
+  text-align: center;
 }
 
 .header h2 {
-  font-size: 1.75rem;
-  color: var(--on_surface);
-  margin-bottom: 8px;
+  font-size: 2.5rem;
+  color: var(--on-surface);
+  margin-bottom: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .header p {
-  color: var(--on_surface_variant);
+  color: var(--on-surface-variant);
+  font-size: 1.1rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 2.5rem;
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 2.5rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .row {
     grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 2.5rem 1.5rem;
   }
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.75rem;
 }
 
 .formGroup label {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--on_surface);
+  font-weight: 800;
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .formGroup input {
-  padding: 12px 16px;
-  border: 1px solid var(--outline_variant);
-  border-radius: var(--radius-sm);
-  background: var(--background);
-  color: var(--on_surface);
-  font-family: inherit;
+  padding: 1.25rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 1rem;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-mono);
   font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: all 0.3s ease;
 }
 
 .formGroup input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary_container);
+  background-color: var(--surface-container-lowest);
+  box-shadow: 0 0 20px var(--primary-glow);
 }
 
 .checkboxGroup {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px;
-  background: var(--surface_container_low);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--outline_variant);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--surface-container-low);
+  border-radius: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.checkboxGroup:hover {
+  background-color: var(--surface-container-high);
 }
 
 .checkboxGroup input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   accent-color: var(--primary);
+  cursor: pointer;
 }
 
 .checkboxGroup label {
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
+  color: var(--on-surface);
 }
 
 .submitBtn {
   background: var(--primary);
-  color: var(--on_primary);
-  padding: 16px;
+  color: var(--on-primary);
+  padding: 1.5rem;
   font-size: 1rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  margin-top: 16px;
-  transition: background 0.2s, transform 0.1s;
+  font-weight: 800;
+  border-radius: 1.25rem;
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 10px 30px var(--primary-glow);
 }
 
 .submitBtn:hover {
-  background: var(--brand-700);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px var(--primary-glow);
+  filter: brightness(1.1);
 }
 
 .submitBtn:active {
@@ -116,15 +137,29 @@
 
 .successMessage {
   text-align: center;
-  padding: 40px 0;
+  padding: 4rem 1rem;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .successIcon {
   font-size: 4rem;
-  margin-bottom: 16px;
+  margin-bottom: 2rem;
 }
 
 .successMessage h3 {
-  color: var(--success-600);
-  margin-bottom: 8px;
+  color: var(--tertiary);
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.successMessage p {
+  color: var(--on-surface-variant);
+  font-size: 1.1rem;
 }

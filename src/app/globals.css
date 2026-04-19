@@ -12,48 +12,50 @@
   --error: #ba1a1a;   /* Emergency */
 
   /* === LIGHT THEME (The "Ghost White" clinical purity) === */
-  --background:               #f7f9fb;
+  --background:               #f0f2f5;
   --surface:                  #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low:    #f2f4f6;
-  --surface-container:        #eceef0;
-  --surface-container-high:   #e6e8ea;
-  --surface-container-highest:#e0e3e5;
+  --surface-container-low:    #ebedf0;
+  --surface-container:        #e2e5e9;
+  --surface-container-high:   #d8dce2;
+  --surface-container-highest:#ced3da;
   
-  --on-background:            #191c1e;
-  --on-surface:               #191c1e;
-  --on-surface-variant:       #464554;
+  --on-background:            #121416;
+  --on-surface:               #121416;
+  --on-surface-variant:       #50545c;
   
-  --outline:                  #767586;
-  --outline-variant:          rgba(118, 117, 134, 0.15);
+  --outline:                  #898fa0;
+  --outline-variant:          rgba(137, 143, 160, 0.2);
 
-  --shadow-bloom: 0 20px 40px -10px rgba(70, 72, 212, 0.08);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(225, 224, 255, 0.2);
+  --shadow-bloom: 0 12px 30px -4px rgba(70, 72, 212, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(70, 72, 212, 0.08);
+
 }
 
 [data-theme='dark'] {
   /* === DARK THEME (The "Deep Obsidian" premium intelligence) === */
-  --background:               #0b0e11;
-  --surface:                  #121519;
-  --surface-container-lowest: #0b0e11;
-  --surface-container-low:    #161a1f;
-  --surface-container:        #1c2128;
-  --surface-container-high:   #232931;
-  --surface-container-highest:#2a313a;
+  --background:               #070a0c;
+  --surface:                  #0d1116;
+  --surface-container-lowest: #070a0c;
+  --surface-container-low:    #12161b;
+  --surface-container:        #181d24;
+  --surface-container-high:   #20262e;
+  --surface-container-highest:#2a333d;
 
-  --on-background:            #e1e3e5;
-  --on-surface:               #e1e3e5;
-  --on-surface-variant:       #c7c4d7;
+  --on-background:            #eceef0;
+  --on-surface:               #eceef0;
+  --on-surface-variant:       #b0b3c0; /* Significantly lightened for legibility */
 
-  --outline:                  #90a1ad;
-  --outline-variant:          rgba(144, 161, 173, 0.15);
+  --outline:                  #8b939c;
+  --outline-variant:          rgba(139, 147, 156, 0.2);
 
-  --shadow-bloom: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
-  --glass-bg: rgba(18, 21, 25, 0.7);
-  --glass-border: rgba(99, 102, 241, 0.1);
+  --shadow-bloom: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
+  --glass-bg: rgba(13, 17, 22, 0.75);
+  --glass-border: rgba(99, 102, 241, 0.15);
   
-  --primary: #6366f1;
+  --primary: #6d70ff;
+  --primary-glow: rgba(109, 112, 255, 0.2);
 }
 
 /* ===================== RESET & BASE ===================== */
@@ -112,8 +114,9 @@ section {
 
 .main-content {
   flex: 1;
-  margin-left: 320px; /* Sidebar width */
-  padding: 3rem;
+  margin-left: 240px; /* Sidebar width */
+  padding: 2.5rem;
+  min-width: 0;
   transition: margin-left 0.3s ease;
 }
 

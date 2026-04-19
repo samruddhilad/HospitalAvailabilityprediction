@@ -1,6 +1,6 @@
 /* ===================== SIDEBAR ===================== */
 .sidebar {
-  width: 320px;
+  width: 240px;
   background-color: var(--surface-container-low);
   height: 100vh;
   position: fixed;
@@ -8,195 +8,215 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  padding: 3rem 2rem;
+  padding: 1.5rem 1rem;
   z-index: 1000;
+  overflow-y: auto; /* scroll when content overflows */
+  overflow-x: hidden;
 }
+
+/* thin scrollbar */
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--surface-container-highest); border-radius: 99px; }
 
 .sidebar::before {
   content: '';
   position: absolute;
-  width: 300px;
-  height: 300px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-  top: -100px;
-  left: -100px;
+  top: -80px;
+  left: -80px;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
+/* ── Logo ── */
 .logo {
-  margin-bottom: 4rem;
-  padding: 0 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+  flex-shrink: 0;
 }
 
 .logoMark {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .logoIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.75rem;
   background-color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
-  box-shadow: 0 8px 20px var(--primary-glow);
+  box-shadow: 0 6px 16px var(--primary-glow);
 }
 
 .logoText h2 {
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--on-surface);
   letter-spacing: -0.04em;
+  line-height: 1.2;
 }
 
 .logoText span {
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   color: var(--on-surface-variant);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
+/* ── User Badge ── */
 .userBadge {
-  margin-bottom: 3rem;
-  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
   background-color: var(--surface-container-high);
-  border-radius: 1.5rem;
+  border-radius: 1rem;
+  flex-shrink: 0;
 }
 
 .userBadge .userName {
   color: var(--on-surface);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.85rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .userBadge .userRole {
   color: var(--primary);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 0.5rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
 }
 
+/* ── Section Label ── */
 .sectionLabel {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   color: var(--on-surface-variant);
   text-transform: uppercase;
-  padding: 0 1rem;
-  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
 }
 
+/* ── Nav Links ── */
 .links {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.25rem;
   flex: 1;
 }
 
 .navItem {
   display: flex;
   align-items: center;
-  padding: 1rem 1.25rem;
-  gap: 1rem;
-  border-radius: 1.25rem;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  font-weight: 800;
-  font-size: 0.95rem;
+  padding: 0.75rem 0.875rem;
+  gap: 0.75rem;
+  border-radius: 0.875rem;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 700;
+  font-size: 0.875rem;
   color: var(--on-surface-variant);
   text-decoration: none;
+  background: transparent; /* ensure inactive items have NO background */
 }
 
 .navItem:hover {
   background-color: var(--surface-container-high);
   color: var(--on-surface);
-  transform: translateX(8px);
+  transform: translateX(4px);
 }
 
 .navItem.active {
   background-color: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 10px 25px var(--primary-glow);
+  box-shadow: 0 6px 16px var(--primary-glow);
 }
 
 .iconWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  font-size: 1.25rem;
+  width: 24px;
+  height: 24px;
+  font-size: 1rem;
   flex-shrink: 0;
 }
 
-/* ---- Footer ---- */
+/* ── Footer ── */
 .footer {
-  padding-top: 2rem;
-  margin-top: 2rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--outline-variant);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .themeToggle {
   width: 100%;
-  padding: 1rem 1.25rem;
-  border-radius: 1.25rem;
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
-  font-weight: 800;
-  font-size: 0.85rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.875rem;
+  background-color: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: 0.8rem;
   text-align: left;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .themeToggle:hover {
-  background-color: var(--surface-container-highest);
-  transform: translateY(-2px);
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
 }
 
 .logoutBtn {
   width: 100%;
-  padding: 1rem 1.25rem;
-  border-radius: 1.25rem;
-  background-color: rgba(186, 26, 26, 0.08);
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.875rem;
+  background-color: transparent;
   color: var(--error);
-  font-weight: 800;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.8rem;
   text-align: left;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .logoutBtn:hover {
-  background-color: rgba(186, 26, 26, 0.15);
-  transform: translateY(-2px);
+  background-color: rgba(186, 26, 26, 0.1);
 }
 
 /* ===================== MOBILE BAR ===================== */
 .mobileBar {
   display: none;
   position: fixed;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  right: 1.5rem;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
   background-color: var(--surface-container-low);
   backdrop-filter: blur(16px);
-  border-radius: 2rem;
-  padding: 1rem;
+  border-radius: 1.5rem;
+  padding: 0.75rem;
   z-index: 1000;
   box-shadow: var(--shadow-bloom);
   justify-content: space-around;
@@ -206,21 +226,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
   color: var(--on-surface-variant);
-  padding: 0.75rem;
-  border-radius: 1rem;
-  transition: all 0.3s ease;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.875rem;
+  transition: all 0.2s ease;
+  background: transparent;
 }
 
 .mobileNavItem.active {
   background-color: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 8px 16px var(--primary-glow);
+  box-shadow: 0 6px 14px var(--primary-glow);
 }
 
 .mobileLabel {
-  font-size: 0.6rem;
+  font-size: 0.55rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;

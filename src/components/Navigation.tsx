@@ -2,22 +2,38 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import styles from './Navigation.module.css';
 import { useTheme } from './ThemeProvider';
+import { useApp } from '@/contexts/AppContext';
 
-const navItems = [
-  { label: 'Intelligence', path: '/dashboard',     icon: '📈' },
-  { label: 'Register',     path: '/register',      icon: '🏢' },
-  { label: 'Availability', path: '/availability',  icon: '⚡' },
-  { label: 'Routing',      path: '/search',         icon: '🗺️' },
-  { label: 'Prediction',   path: '/prediction',     icon: '🧠' },
-  { label: 'Emergency',    path: '/emergency',      icon: '🛡️' }
+const HOSPITAL_NAV = [
+  { label: 'Intelligence',  path: '/dashboard',    icon: '📈' },
+  { label: 'Availability',  path: '/availability', icon: '⚡' },
+  { label: 'Appointments',  path: '/appointments', icon: '📋' },
+  { label: 'Register',      path: '/register',     icon: '🏢' },
+  { label: 'Emergency',     path: '/emergency',    icon: '🛡️' },
+];
+
+const PATIENT_NAV = [
+  { label: 'Find Hospitals',    path: '/search',          icon: '🗺️' },
+  { label: 'My Appointments',   path: '/my-appointments', icon: '📋' },
+  { label: 'AI Triage',         path: '/prediction',      icon: '🧠' },
+  { label: 'Emergency',         path: '/emergency',       icon: '🛡️' },
 ];
 
 export function Navigation({ className = '' }: { className?: string }) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useApp();
+  const router = useRouter();
+
+  const navItems = user?.role === 'hospital' ? HOSPITAL_NAV : PATIENT_NAV;
+
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  };
 
   return (
     <>
@@ -33,8 +49,18 @@ export function Navigation({ className = '' }: { className?: string }) {
           </div>
         </div>
 
+        {/* User badge */}
+        {user && (
+          <div className={styles.userBadge}>
+            <div className={styles.userName}>{user.name}</div>
+            <div className={styles.userRole}>
+              {user.role === 'hospital' ? '🏥 Hospital Admin' : '👤 Patient'}
+            </div>
+          </div>
+        )}
+
         {/* Nav Links */}
-        <span className={styles.sectionLabel}>Main Menu</span>
+        <span className={styles.sectionLabel}>Navigation</span>
         <div className={styles.links}>
           {navItems.map(item => {
             const isActive = pathname === item.path || pathname.startsWith(`${item.path}/`);
@@ -55,6 +81,9 @@ export function Navigation({ className = '' }: { className?: string }) {
         <div className={styles.footer}>
           <button onClick={toggleTheme} className={styles.themeToggle}>
             {theme === 'light' ? '🌙  Dark Mode' : '☀️  Light Mode'}
+          </button>
+          <button onClick={handleLogout} className={styles.logoutBtn}>
+            ← Sign Out
           </button>
         </div>
       </nav>

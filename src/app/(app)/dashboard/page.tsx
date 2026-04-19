@@ -1,65 +1,87 @@
 "use client";
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import styles from './Dashboard.module.css';
 
 export default function Dashboard() {
-  const { hospitals } = useApp();
+  const { user, hospitals, appointments, fetchAppointments, loadingHospitals } = useApp();
+
+  // Scope to this hospital admin's hospital
+  const myHospital = hospitals.find(h => h.id === user?.hospitalId);
+
+  useEffect(() => {
+    if (user?.hospitalId) {
+      fetchAppointments(user.hospitalId);
+    }
+  }, [user?.hospitalId, fetchAppointments]);
+
+  const pendingCount = appointments.filter(a => a.status === 'pending').length;
 
   const stats = useMemo(() => {
-    let totalBeds = 0;
-    let availableBeds = 0;
-    let totalIcu = 0;
-    let availableIcu = 0;
-    let doctors = 0;
-    let emergencyReady = 0;
+    if (!myHospital) return null;
+    const loadPct = myHospital.totalBeds > 0
+      ? Math.round(((myHospital.totalBeds - myHospital.availableBeds) / myHospital.totalBeds) * 100)
+      : 0;
+    const icuLoadPct = myHospital.totalIcuBeds > 0
+      ? Math.round(((myHospital.totalIcuBeds - myHospital.availableIcuBeds) / myHospital.totalIcuBeds) * 100)
+      : 0;
+    return { loadPct, icuLoadPct };
+  }, [myHospital]);
 
-    hospitals.forEach(h => {
-      totalBeds += h.totalBeds;
-      availableBeds += h.availableBeds;
-      totalIcu += h.totalIcuBeds;
-      availableIcu += h.availableIcuBeds;
-      doctors += h.availableDoctors;
-      if (h.emergencyReady) emergencyReady += 1;
-    });
+  if (loadingHospitals) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.hero}>
+          <h1 className={styles.heroTitle}>Loading...</h1>
+        </div>
+      </div>
+    );
+  }
 
-    return {
-      totalHospitals: hospitals.length,
-      totalBeds,
-      availableBeds,
-      totalIcu,
-      availableIcu,
-      doctors,
-      emergencyReady,
-      loadPercentage: totalBeds > 0 ? Math.round(((totalBeds - availableBeds) / totalBeds) * 100) : 0,
-      icuLoadPercentage: totalIcu > 0 ? Math.round(((totalIcu - availableIcu) / totalIcu) * 100) : 0
-    };
-  }, [hospitals]);
+  if (!myHospital) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.hero}>
+          <div>
+            <h1 className={styles.heroTitle}>Complete Your Profile</h1>
+            <p className={styles.heroSubtitle}>
+              Go to <strong>Register</strong> to fill in your hospital details and activate your dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.page}>
       <div className={styles.hero}>
         <div>
-          <h1 className={styles.heroTitle}>MediRoute Analytics</h1>
-          <p className={styles.heroSubtitle}>Intelligent overview of healthcare availability.</p>
+          <h1 className={styles.heroTitle}>{myHospital.name}</h1>
+          <p className={styles.heroSubtitle}>{myHospital.location} · {myHospital.specialization}</p>
+        </div>
+        <div style={{
+          padding: '0.75rem 1.5rem',
+          borderRadius: '999px',
+          background: myHospital.emergencyReady ? 'rgba(0,107,45,0.12)' : 'rgba(186,26,26,0.1)',
+          color: myHospital.emergencyReady ? 'var(--tertiary)' : 'var(--error)',
+          fontWeight: 800,
+          fontSize: '0.75rem',
+          textTransform: 'uppercase',
+          letterSpacing: '0.08em',
+          fontFamily: 'var(--font-mono)',
+        }}>
+          {myHospital.emergencyReady ? '🟢 Emergency Active' : '🔴 Emergency Closed'}
         </div>
       </div>
 
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>🏥</div>
-          <div className={styles.statInfo}>
-            <span className={styles.statLabel}>Total Hospitals</span>
-            <span className={styles.statValue}>{stats.totalHospitals}</span>
-          </div>
-        </div>
-
-        <div className={styles.statCard}>
           <div className={styles.statIcon}>🛏️</div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Available Beds</span>
-            <span className={styles.statValue}>{stats.availableBeds} <small>/ {stats.totalBeds}</small></span>
+            <span className={styles.statValue}>{myHospital.availableBeds} <small>/ {myHospital.totalBeds}</small></span>
           </div>
         </div>
 
@@ -67,75 +89,78 @@ export default function Dashboard() {
           <div className={styles.statIcon}>❤️‍🩹</div>
           <div className={styles.statInfo}>
             <span className={styles.statLabel}>Available ICU</span>
-            <span className={styles.statValue}>{stats.availableIcu} <small>/ {stats.totalIcu}</small></span>
+            <span className={styles.statValue}>{myHospital.availableIcuBeds} <small>/ {myHospital.totalIcuBeds}</small></span>
           </div>
         </div>
 
         <div className={styles.statCard}>
           <div className={styles.statIcon}>👨‍⚕️</div>
           <div className={styles.statInfo}>
-            <span className={styles.statLabel}>Available Doctors</span>
-            <span className={styles.statValue}>{stats.doctors}</span>
+            <span className={styles.statLabel}>Doctors On Call</span>
+            <span className={styles.statValue}>{myHospital.availableDoctors}</span>
           </div>
         </div>
 
         <div className={styles.statCard}>
-          <div className={styles.statIcon}>🚨</div>
+          <div className={styles.statIcon}>📋</div>
           <div className={styles.statInfo}>
-            <span className={styles.statLabel}>Emergency Ready</span>
-            <span className={styles.statValue}>{stats.emergencyReady}</span>
+            <span className={styles.statLabel}>Pending Appointments</span>
+            <span className={styles.statValue} style={{ color: pendingCount > 0 ? 'var(--warning)' : undefined }}>
+              {pendingCount}
+            </span>
           </div>
         </div>
       </div>
 
-      <div className={styles.chartsRow}>
-        <div className={styles.chartCard}>
-          <h3>Resource Capacity</h3>
-          <div className={styles.barGraphContainer}>
-            <div className={styles.barLabel}>General Beds Load ({stats.loadPercentage}%)</div>
-            <div className={styles.barBackground}>
-              <div 
-                className={styles.barFill} 
-                style={{ width: `${stats.loadPercentage}%`, backgroundColor: stats.loadPercentage > 80 ? 'var(--error)' : 'var(--primary)' }}
-              />
-            </div>
+      {stats && (
+        <div className={styles.chartsRow}>
+          <div className={styles.chartCard}>
+            <h3>Capacity Overview</h3>
+            <div className={styles.barGraphContainer}>
+              <div className={styles.barLabel}>General Beds Load ({stats.loadPct}%)</div>
+              <div className={styles.barBackground}>
+                <div
+                  className={styles.barFill}
+                  style={{ width: `${stats.loadPct}%`, backgroundColor: stats.loadPct > 80 ? 'var(--error)' : 'var(--primary)' }}
+                />
+              </div>
 
-            <div className={styles.barLabel}>ICU Beds Load ({stats.icuLoadPercentage}%)</div>
-            <div className={styles.barBackground}>
-              <div 
-                className={styles.barFill} 
-                style={{ width: `${stats.icuLoadPercentage}%`, backgroundColor: stats.icuLoadPercentage > 80 ? 'var(--error)' : 'var(--secondary)' }}
-              />
+              <div className={styles.barLabel}>ICU Load ({stats.icuLoadPct}%)</div>
+              <div className={styles.barBackground}>
+                <div
+                  className={styles.barFill}
+                  style={{ width: `${stats.icuLoadPct}%`, backgroundColor: stats.icuLoadPct > 80 ? 'var(--error)' : 'var(--secondary)' }}
+                />
+              </div>
+
+              <p className={styles.chartDesc}>Real-time bed utilisation for {myHospital.name}.</p>
             </div>
-            
-            <p className={styles.chartDesc}>Overall healthcare capacity across the city.</p>
           </div>
-        </div>
 
-        <div className={styles.chartCard}>
-          <h3>Hospital List</h3>
-          <div className={styles.hospitalList}>
-            {hospitals.map(h => {
-              const bedPercent = Math.round((h.availableBeds / h.totalBeds) * 100);
-              return (
-                <div key={h.id} className={styles.hospitalRow}>
-                  <span>{h.name}</span>
-                  <div className={styles.miniBarBg}>
-                     <div 
-                       className={styles.miniBarFill} 
-                       style={{ 
-                         width: `${bedPercent}%`, 
-                         backgroundColor: bedPercent < 20 ? 'var(--error)' : 'var(--tertiary)' 
-                       }} 
-                     />
-                  </div>
-                  <span className={styles.miniPercent}>{bedPercent}%</span>
+          <div className={styles.chartCard}>
+            <h3>Recent Appointments</h3>
+            <div className={styles.hospitalList}>
+              {appointments.length === 0 ? (
+                <p className={styles.chartDesc}>No appointments yet.</p>
+              ) : appointments.slice(0, 5).map(a => (
+                <div key={a.id} className={styles.hospitalRow}>
+                  <span>{a.patientName}</span>
+                  <span style={{
+                    padding: '0.2rem 0.75rem',
+                    borderRadius: '999px',
+                    fontSize: '0.65rem',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    fontFamily: 'var(--font-mono)',
+                    backgroundColor: a.status === 'accepted' ? 'rgba(0,107,45,0.1)' : a.status === 'rejected' ? 'rgba(186,26,26,0.1)' : 'rgba(245,158,11,0.1)',
+                    color: a.status === 'accepted' ? 'var(--tertiary)' : a.status === 'rejected' ? 'var(--error)' : 'var(--warning)',
+                  }}>{a.status}</span>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

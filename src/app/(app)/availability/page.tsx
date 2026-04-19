@@ -1,145 +1,150 @@
 "use client";
 
-import React, { useState } from 'react';
-import { useApp, Hospital } from '@/contexts/AppContext';
+import React, { useState, useEffect } from 'react';
+import { useApp } from '@/contexts/AppContext';
 import styles from './Availability.module.css';
 
 export default function Availability() {
-  const { hospitals, updateHospital } = useApp();
-  const [selectedId, setSelectedId] = useState<string>(hospitals[0]?.id || '');
-  
-  const selectedHospital = hospitals.find(h => h.id === selectedId);
+  const { user, hospitals, updateHospital } = useApp();
+
+  // For hospital admins: use their own hospital
+  const myHospital = hospitals.find(h => h.id === user?.hospitalId) ?? hospitals[0];
 
   const [formData, setFormData] = useState({
-    availableBeds: selectedHospital?.availableBeds || 0,
-    availableIcuBeds: selectedHospital?.availableIcuBeds || 0,
-    availableDoctors: selectedHospital?.availableDoctors || 0,
-    emergencyReady: selectedHospital?.emergencyReady || false
+    availableBeds: myHospital?.availableBeds ?? 0,
+    availableIcuBeds: myHospital?.availableIcuBeds ?? 0,
+    availableDoctors: myHospital?.availableDoctors ?? 0,
+    emergencyReady: myHospital?.emergencyReady ?? false,
   });
 
-  // Keep form in sync if selection changes
-  React.useEffect(() => {
-    if (selectedHospital) {
+  const [mounted, setMounted] = React.useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [updated, setUpdated] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => { setMounted(true); }, []);
+
+  // Sync form when hospital data loads
+  useEffect(() => {
+    if (myHospital) {
       setFormData({
-        availableBeds: selectedHospital.availableBeds,
-        availableIcuBeds: selectedHospital.availableIcuBeds,
-        availableDoctors: selectedHospital.availableDoctors,
-        emergencyReady: selectedHospital.emergencyReady
+        availableBeds: myHospital.availableBeds,
+        availableIcuBeds: myHospital.availableIcuBeds,
+        availableDoctors: myHospital.availableDoctors,
+        emergencyReady: myHospital.emergencyReady,
       });
     }
-  }, [selectedId, selectedHospital]);
+  }, [myHospital?.id]);
 
-  const [updated, setUpdated] = useState(false);
-
-  const handleUpdate = (e: React.FormEvent) => {
+  const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedId) return;
-
-    updateHospital(selectedId, {
-      availableBeds: parseInt(formData.availableBeds as any) || 0,
-      availableIcuBeds: parseInt(formData.availableIcuBeds as any) || 0,
-      availableDoctors: parseInt(formData.availableDoctors as any) || 0,
-      emergencyReady: formData.emergencyReady
-    });
-
-    setUpdated(true);
-    setTimeout(() => setUpdated(false), 3000);
+    if (!myHospital) return;
+    setSubmitting(true);
+    setError('');
+    try {
+      await updateHospital(myHospital.id, {
+        availableBeds: Number(formData.availableBeds),
+        availableIcuBeds: Number(formData.availableIcuBeds),
+        availableDoctors: Number(formData.availableDoctors),
+        emergencyReady: formData.emergencyReady,
+      });
+      setUpdated(true);
+      setTimeout(() => setUpdated(false), 3000);
+    } catch {
+      setError('Failed to update. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  if (hospitals.length === 0) {
-    return <div className={styles.page}>No hospitals registered.</div>;
+  if (!myHospital) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.header}>
+          <h2>No Hospital Found</h2>
+          <p>Please complete your hospital registration first.</p>
+        </div>
+      </div>
+    );
   }
 
   return (
     <div className={styles.page}>
       <div className={styles.header}>
         <h2>Facility Status: Availability</h2>
-        <p>Manage real-time bed and resource data for precision patient routing.</p>
+        <p>Update real-time resource data for <strong>{myHospital.name}</strong>.</p>
       </div>
 
-      <div className={styles.content}>
-        <div className={styles.sidebar}>
-          <h3>Select Facility</h3>
-          <div className={styles.hospitalList}>
-            {hospitals.map(h => (
-              <button
-                key={h.id}
-                className={`${styles.hospitalItem} ${h.id === selectedId ? styles.active : ''}`}
-                onClick={() => setSelectedId(h.id)}
-              >
-                <strong>{h.name}</strong>
-                <small>Last updated: {new Date(h.lastUpdated).toLocaleTimeString()}</small>
-              </button>
-            ))}
+      <div className={styles.card}>
+        <div className={styles.cardHeader}>
+          <h3>Status Control: {myHospital.name}</h3>
+          <span className={styles.timestamp}>
+            Last sync: {mounted ? new Date(myHospital.lastUpdated).toLocaleString() : '--/--/--'}
+          </span>
+        </div>
+
+        {updated && (
+          <div className={styles.alertSuccess}>
+            ✅ Availability updated successfully — changes are live in real-time.
           </div>
-        </div>
+        )}
+        {error && (
+          <div style={{ background: 'rgba(186,26,26,0.1)', color: 'var(--error)', padding: '1rem 1.5rem', borderRadius: '1rem', marginBottom: '2rem', fontWeight: 700 }}>
+            ⚠️ {error}
+          </div>
+        )}
 
-        <div className={styles.mainPanel}>
-          {selectedHospital && (
-            <div className={styles.card}>
-              <div className={styles.cardHeader}>
-                <h3>Status Control: {selectedHospital.name}</h3>
-                <span className={styles.timestamp}>Last sync: {new Date(selectedHospital.lastUpdated).toLocaleString()}</span>
-              </div>
-
-              {updated && (
-                <div className={styles.alertSuccess}>
-                  ✅ Availability updated successfully in real-time.
-                </div>
-              )}
-
-              <form className={styles.form} onSubmit={handleUpdate}>
-                <div className={styles.row}>
-                  <div className={styles.formGroup}>
-                    <label>Available General Beds (out of {selectedHospital.totalBeds})</label>
-                    <input 
-                      type="number" 
-                      min="0" 
-                      max={selectedHospital.totalBeds}
-                      value={formData.availableBeds} 
-                      onChange={e => setFormData({...formData, availableBeds: e.target.value as any})}
-                    />
-                  </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label>Available ICU Beds (out of {selectedHospital.totalIcuBeds})</label>
-                    <input 
-                      type="number" 
-                      min="0"
-                      max={selectedHospital.totalIcuBeds} 
-                      value={formData.availableIcuBeds} 
-                      onChange={e => setFormData({...formData, availableIcuBeds: e.target.value as any})}
-                    />
-                  </div>
-                </div>
-
-                <div className={styles.row}>
-                  <div className={styles.formGroup}>
-                    <label>Available Doctors on Call</label>
-                    <input 
-                      type="number" 
-                      min="0" 
-                      value={formData.availableDoctors} 
-                      onChange={e => setFormData({...formData, availableDoctors: e.target.value as any})}
-                    />
-                  </div>
-
-                  <div className={styles.checkboxGroup}>
-                    <input 
-                      type="checkbox" 
-                      id="emergency" 
-                      checked={formData.emergencyReady} 
-                      onChange={e => setFormData({...formData, emergencyReady: e.target.checked})}
-                    />
-                    <label htmlFor="emergency">Emergency Ward accepting Patients</label>
-                  </div>
-                </div>
-
-                <button type="submit" className={styles.updateBtn}>Save Updates</button>
-              </form>
+        <form className={styles.form} onSubmit={handleUpdate}>
+          <div className={styles.row}>
+            <div className={styles.formGroup}>
+              <label>Available General Beds (out of {myHospital.totalBeds})</label>
+              <input
+                type="number"
+                min="0"
+                max={myHospital.totalBeds}
+                value={formData.availableBeds}
+                onChange={e => setFormData({ ...formData, availableBeds: e.target.value as any })}
+              />
             </div>
-          )}
-        </div>
+
+            <div className={styles.formGroup}>
+              <label>Available ICU Beds (out of {myHospital.totalIcuBeds})</label>
+              <input
+                type="number"
+                min="0"
+                max={myHospital.totalIcuBeds}
+                value={formData.availableIcuBeds}
+                onChange={e => setFormData({ ...formData, availableIcuBeds: e.target.value as any })}
+              />
+            </div>
+          </div>
+
+          <div className={styles.row}>
+            <div className={styles.formGroup}>
+              <label>Available Doctors on Call</label>
+              <input
+                type="number"
+                min="0"
+                value={formData.availableDoctors}
+                onChange={e => setFormData({ ...formData, availableDoctors: e.target.value as any })}
+              />
+            </div>
+
+            <div className={styles.checkboxGroup}>
+              <input
+                type="checkbox"
+                id="emergency"
+                checked={formData.emergencyReady}
+                onChange={e => setFormData({ ...formData, emergencyReady: e.target.checked })}
+              />
+              <label htmlFor="emergency">Emergency Ward Accepting Patients</label>
+            </div>
+          </div>
+
+          <button type="submit" className={styles.updateBtn} disabled={submitting}>
+            {submitting ? 'Saving...' : 'Save & Publish Updates'}
+          </button>
+        </form>
       </div>
     </div>
   );

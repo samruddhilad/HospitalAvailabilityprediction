@@ -2,18 +2,17 @@
   "users": [
     {
       "id": "u1",
-      "name": "Jane Doe",
-      "email": "jane@example.com",
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
       "password": "password",
       "role": "patient"
     },
     {
-      "id": "h1_admin",
-      "name": "City General Admin",
-      "email": "admin@citygeneral.com",
+      "id": "u2",
+      "name": "Rahul Mehta",
+      "email": "rahul@example.com",
       "password": "password",
-      "role": "hospital",
-      "hospitalId": "h1"
+      "role": "patient"
     },
     {
       "id": "u_eff1e27f",
@@ -28,91 +27,610 @@
       "email": "khushalidukhande@gmail.com",
       "password": "khushali@123",
       "role": "patient"
+    },
+    {
+      "id": "h1_admin",
+      "name": "KEM Hospital Admin",
+      "email": "admin@kemhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h1"
+    },
+    {
+      "id": "h2_admin",
+      "name": "AIIMS Delhi Admin",
+      "email": "admin@aiims.edu",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h2"
+    },
+    {
+      "id": "h3_admin",
+      "name": "Narayana Health Admin",
+      "email": "admin@narayanahealth.org",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h3"
+    },
+    {
+      "id": "h4_admin",
+      "name": "Lilavati Hospital Admin",
+      "email": "admin@lilavatihospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h4"
+    },
+    {
+      "id": "h5_admin",
+      "name": "Apollo Chennai Admin",
+      "email": "admin@apollochennai.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h5"
+    },
+    {
+      "id": "h9_admin",
+      "name": "Hinduja Hospital Admin",
+      "email": "admin@hindujahospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h9"
+    },
+    {
+      "id": "h10_admin",
+      "name": "Breach Candy Admin",
+      "email": "admin@breachcandyhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h10"
+    },
+    {
+      "id": "h11_admin",
+      "name": "Jaslok Hospital Admin",
+      "email": "admin@jaslokhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h11"
+    },
+    {
+      "id": "h12_admin",
+      "name": "Wockhardt Hospital Admin",
+      "email": "admin@wockhardthospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h12"
+    },
+    {
+      "id": "h13_admin",
+      "name": "Kokilaben Hospital Admin",
+      "email": "admin@kokilabenhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h13"
+    },
+    {
+      "id": "h14_admin",
+      "name": "Bombay Hospital Admin",
+      "email": "admin@bombayhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h14"
+    },
+    {
+      "id": "h15_admin",
+      "name": "St. George's Hospital Admin",
+      "email": "admin@stgeorgehospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h15"
+    },
+    {
+      "id": "h16_admin",
+      "name": "Saifee Hospital Admin",
+      "email": "admin@saifeehhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h16"
+    },
+    {
+      "id": "h17_admin",
+      "name": "Seven Hills Hospital Admin",
+      "email": "admin@sevenhillshospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h17"
+    },
+    {
+      "id": "h18_admin",
+      "name": "Nair Hospital Admin",
+      "email": "admin@nairhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h18"
+    },
+    {
+      "id": "h19_admin",
+      "name": "Raheja Hospital Admin",
+      "email": "admin@rahejahospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h19"
+    },
+    {
+      "id": "h20_admin",
+      "name": "Ruby Hall Clinic Admin",
+      "email": "admin@rubyhallclinic.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h20"
+    },
+    {
+      "id": "h21_admin",
+      "name": "Sassoon Hospital Admin",
+      "email": "admin@sassoonhospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h21"
+    },
+    {
+      "id": "h22_admin",
+      "name": "Apollo Hyderabad Admin",
+      "email": "admin@apollohyd.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h22"
+    },
+    {
+      "id": "h23_admin",
+      "name": "KIMS Hospital Admin",
+      "email": "admin@kimshospital.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h23"
+    },
+    {
+      "id": "h24_admin",
+      "name": "AMRI Kolkata Admin",
+      "email": "admin@amrikolkata.com",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h24"
+    },
+    {
+      "id": "h25_admin",
+      "name": "Medanta Admin",
+      "email": "admin@medanta.org",
+      "password": "password",
+      "role": "hospital",
+      "hospitalId": "h25"
     }
   ],
   "hospitals": [
     {
       "id": "h1",
-      "name": "City General Hospital",
-      "location": "Downtown Metro",
-      "specialties": [
-        "Emergency",
-        "Cardiology",
-        "Neurology"
-      ],
-      "beds": {
-        "icu": {
-          "total": 20,
-          "occupied": 18
-        },
-        "general": {
-          "total": 100,
-          "occupied": 85
-        }
-      },
-      "latitude": 40.7128,
-      "longitude": -74.006,
-      "distance": "2.4 km"
+      "name": "KEM Hospital",
+      "location": "Parel, Mumbai, Maharashtra",
+      "contact": "022 2410 7000",
+      "lat": 19.0015,
+      "lng": 72.8418,
+      "totalBeds": 1800,
+      "availableBeds": 240,
+      "totalIcuBeds": 120,
+      "availableIcuBeds": 18,
+      "availableDoctors": 180,
+      "specialization": "Emergency, Cardiology, Neurology, Oncology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
     },
     {
       "id": "h2",
-      "name": "Mercy Care Center",
-      "location": "Westside",
-      "specialties": [
-        "Pediatrics",
-        "Orthopedics",
-        "Emergency"
-      ],
-      "beds": {
-        "icu": {
-          "total": 10,
-          "occupied": 9
-        },
-        "general": {
-          "total": 50,
-          "occupied": 20
-        }
-      },
-      "latitude": 40.73,
-      "longitude": -74.015,
-      "distance": "5.1 km"
+      "name": "AIIMS New Delhi",
+      "location": "Ansari Nagar, New Delhi",
+      "contact": "011 2658 8500",
+      "lat": 28.5672,
+      "lng": 77.2100,
+      "totalBeds": 2500,
+      "availableBeds": 310,
+      "totalIcuBeds": 200,
+      "availableIcuBeds": 30,
+      "availableDoctors": 350,
+      "specialization": "Multi-specialty, Trauma, Cardiothoracic, Neurosciences",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
     },
     {
       "id": "h3",
-      "name": "St. Luke's Advanced Care",
-      "location": "North Hills",
-      "specialties": [
-        "Oncology",
-        "Radiology",
-        "Surgery",
-        "Emergency"
-      ],
-      "beds": {
-        "icu": {
-          "total": 30,
-          "occupied": 10
-        },
-        "general": {
-          "total": 150,
-          "occupied": 90
-        }
-      },
-      "latitude": 40.75,
-      "longitude": -73.98,
-      "distance": "7.8 km"
+      "name": "Narayana Health City",
+      "location": "Bommasandra, Bengaluru, Karnataka",
+      "contact": "080 7122 2222",
+      "lat": 12.8340,
+      "lng": 77.6831,
+      "totalBeds": 1400,
+      "availableBeds": 185,
+      "totalIcuBeds": 150,
+      "availableIcuBeds": 22,
+      "availableDoctors": 220,
+      "specialization": "Cardiac Surgery, Organ Transplant, Oncology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h4",
+      "name": "Lilavati Hospital",
+      "location": "Bandra West, Mumbai, Maharashtra",
+      "contact": "022 2675 1000",
+      "lat": 19.0583,
+      "lng": 72.8153,
+      "totalBeds": 325,
+      "availableBeds": 45,
+      "totalIcuBeds": 40,
+      "availableIcuBeds": 8,
+      "availableDoctors": 65,
+      "specialization": "Orthopedics, Cardiology, IVF, Nephrology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h5",
+      "name": "Apollo Hospitals Chennai",
+      "location": "Greams Road, Chennai, Tamil Nadu",
+      "contact": "044 2829 0200",
+      "lat": 13.0604,
+      "lng": 80.2496,
+      "totalBeds": 700,
+      "availableBeds": 95,
+      "totalIcuBeds": 80,
+      "availableIcuBeds": 15,
+      "availableDoctors": 130,
+      "specialization": "Oncology, Neurology, Cardiology, Robotic Surgery",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h6",
+      "name": "Sir Ganga Ram Hospital",
+      "location": "Rajinder Nagar, New Delhi",
+      "contact": "011 2575 0000",
+      "lat": 28.6394,
+      "lng": 77.1875,
+      "totalBeds": 675,
+      "availableBeds": 80,
+      "totalIcuBeds": 60,
+      "availableIcuBeds": 10,
+      "availableDoctors": 100,
+      "specialization": "Laparoscopy, Urology, Gastroenterology, Neurosurgery",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h7",
+      "name": "Tata Memorial Hospital",
+      "location": "Parel, Mumbai, Maharashtra",
+      "contact": "022 2417 7000",
+      "lat": 19.0025,
+      "lng": 72.8430,
+      "totalBeds": 640,
+      "availableBeds": 55,
+      "totalIcuBeds": 50,
+      "availableIcuBeds": 6,
+      "availableDoctors": 90,
+      "specialization": "Oncology, Radiation Therapy, Surgical Oncology",
+      "emergencyReady": false,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h8",
+      "name": "Manipal Hospital Bengaluru",
+      "location": "HAL Airport Road, Bengaluru, Karnataka",
+      "contact": "080 2502 4444",
+      "lat": 12.9716,
+      "lng": 77.6412,
+      "totalBeds": 600,
+      "availableBeds": 90,
+      "totalIcuBeds": 70,
+      "availableIcuBeds": 14,
+      "availableDoctors": 110,
+      "specialization": "Cardiology, Neurology, Transplant, Paediatrics",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h9",
+      "name": "Hinduja Hospital",
+      "location": "Mahim, Mumbai, Maharashtra",
+      "contact": "022 2445 2222",
+      "lat": 19.0381,
+      "lng": 72.8410,
+      "totalBeds": 351,
+      "availableBeds": 62,
+      "totalIcuBeds": 45,
+      "availableIcuBeds": 9,
+      "availableDoctors": 80,
+      "specialization": "Cardiology, Neurology, Orthopedics, Gastroenterology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h10",
+      "name": "Breach Candy Hospital",
+      "location": "Breach Candy, Mumbai, Maharashtra",
+      "contact": "022 2367 1888",
+      "lat": 18.9725,
+      "lng": 72.8066,
+      "totalBeds": 110,
+      "availableBeds": 22,
+      "totalIcuBeds": 20,
+      "availableIcuBeds": 5,
+      "availableDoctors": 45,
+      "specialization": "General Medicine, Surgery, Paediatrics, Gynaecology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h11",
+      "name": "Jaslok Hospital",
+      "location": "Pedder Road, Mumbai, Maharashtra",
+      "contact": "022 6657 3333",
+      "lat": 18.9697,
+      "lng": 72.8071,
+      "totalBeds": 355,
+      "availableBeds": 50,
+      "totalIcuBeds": 38,
+      "availableIcuBeds": 7,
+      "availableDoctors": 70,
+      "specialization": "Cardiology, Oncology, Nephrology, Neurosurgery",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h12",
+      "name": "Wockhardt Hospital",
+      "location": "Mira Road, Mumbai, Maharashtra",
+      "contact": "022 2812 7000",
+      "lat": 19.2967,
+      "lng": 72.8651,
+      "totalBeds": 200,
+      "availableBeds": 38,
+      "totalIcuBeds": 25,
+      "availableIcuBeds": 6,
+      "availableDoctors": 50,
+      "specialization": "Cardiology, Neurology, Orthopaedics, Bariatric Surgery",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h13",
+      "name": "Kokilaben Dhirubhai Ambani Hospital",
+      "location": "Andheri West, Mumbai, Maharashtra",
+      "contact": "022 4269 6969",
+      "lat": 19.1299,
+      "lng": 72.8302,
+      "totalBeds": 750,
+      "availableBeds": 120,
+      "totalIcuBeds": 90,
+      "availableIcuBeds": 18,
+      "availableDoctors": 160,
+      "specialization": "Robotic Surgery, Oncology, Cardiology, Neurosciences",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h14",
+      "name": "Bombay Hospital",
+      "location": "Marine Lines, Mumbai, Maharashtra",
+      "contact": "022 2206 7676",
+      "lat": 18.9395,
+      "lng": 72.8280,
+      "totalBeds": 350,
+      "availableBeds": 48,
+      "totalIcuBeds": 30,
+      "availableIcuBeds": 5,
+      "availableDoctors": 60,
+      "specialization": "General Surgery, Medicine, Cardiology, ENT",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h15",
+      "name": "St. George's Hospital",
+      "location": "CST Road, Fort, Mumbai, Maharashtra",
+      "contact": "022 2262 0341",
+      "lat": 18.9388,
+      "lng": 72.8340,
+      "totalBeds": 812,
+      "availableBeds": 130,
+      "totalIcuBeds": 60,
+      "availableIcuBeds": 10,
+      "availableDoctors": 95,
+      "specialization": "Emergency, Trauma, General Medicine, Surgery",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h16",
+      "name": "Saifee Hospital",
+      "location": "Charni Road, Mumbai, Maharashtra",
+      "contact": "022 6757 0111",
+      "lat": 18.9539,
+      "lng": 72.8214,
+      "totalBeds": 288,
+      "availableBeds": 40,
+      "totalIcuBeds": 28,
+      "availableIcuBeds": 6,
+      "availableDoctors": 55,
+      "specialization": "Cardiology, Orthopaedics, Laparoscopic Surgery, IVF",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h17",
+      "name": "Seven Hills Hospital",
+      "location": "Marol, Andheri East, Mumbai, Maharashtra",
+      "contact": "022 6767 0000",
+      "lat": 19.1126,
+      "lng": 72.8749,
+      "totalBeds": 1500,
+      "availableBeds": 210,
+      "totalIcuBeds": 100,
+      "availableIcuBeds": 20,
+      "availableDoctors": 175,
+      "specialization": "Multi-specialty, Trauma, Oncology, Transplant",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h18",
+      "name": "Nair Hospital",
+      "location": "Mumbai Central, Mumbai, Maharashtra",
+      "contact": "022 2308 0000",
+      "lat": 18.9637,
+      "lng": 72.8199,
+      "totalBeds": 1400,
+      "availableBeds": 190,
+      "totalIcuBeds": 80,
+      "availableIcuBeds": 12,
+      "availableDoctors": 140,
+      "specialization": "General Medicine, Surgery, Paediatrics, Dentistry",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h19",
+      "name": "S.L. Raheja Hospital",
+      "location": "Mahim, Mumbai, Maharashtra",
+      "contact": "022 6743 8080",
+      "lat": 19.0352,
+      "lng": 72.8404,
+      "totalBeds": 250,
+      "availableBeds": 35,
+      "totalIcuBeds": 28,
+      "availableIcuBeds": 5,
+      "availableDoctors": 48,
+      "specialization": "Cardiology, Nephrology, Bariatric Surgery, Orthopaedics",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h20",
+      "name": "Ruby Hall Clinic",
+      "location": "Wanowrie, Pune, Maharashtra",
+      "contact": "020 6645 5555",
+      "lat": 18.5042,
+      "lng": 73.8726,
+      "totalBeds": 411,
+      "availableBeds": 60,
+      "totalIcuBeds": 50,
+      "availableIcuBeds": 9,
+      "availableDoctors": 85,
+      "specialization": "Cardiology, Neurology, Oncology, Diabetes",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h21",
+      "name": "Sassoon General Hospital",
+      "location": "Pune Station, Pune, Maharashtra",
+      "contact": "020 2612 8000",
+      "lat": 18.5204,
+      "lng": 73.8637,
+      "totalBeds": 1800,
+      "availableBeds": 250,
+      "totalIcuBeds": 100,
+      "availableIcuBeds": 16,
+      "availableDoctors": 160,
+      "specialization": "Trauma, Emergency, General Surgery, Obstetrics",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h22",
+      "name": "Apollo Hospitals Hyderabad",
+      "location": "Jubilee Hills, Hyderabad, Telangana",
+      "contact": "040 2360 7777",
+      "lat": 17.4239,
+      "lng": 78.4102,
+      "totalBeds": 710,
+      "availableBeds": 100,
+      "totalIcuBeds": 85,
+      "availableIcuBeds": 14,
+      "availableDoctors": 135,
+      "specialization": "Cardiology, Oncology, Transplant, Neurosciences",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h23",
+      "name": "KIMS Hospital Hyderabad",
+      "location": "Kondapur, Hyderabad, Telangana",
+      "contact": "040 4488 5000",
+      "lat": 17.4603,
+      "lng": 78.3574,
+      "totalBeds": 1000,
+      "availableBeds": 140,
+      "totalIcuBeds": 90,
+      "availableIcuBeds": 17,
+      "availableDoctors": 145,
+      "specialization": "Cardiac Surgery, Orthopaedics, Neurology, Gastroenterology",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h24",
+      "name": "AMRI Hospital Kolkata",
+      "location": "Salt Lake, Kolkata, West Bengal",
+      "contact": "033 6606 3800",
+      "lat": 22.5744,
+      "lng": 88.4167,
+      "totalBeds": 450,
+      "availableBeds": 65,
+      "totalIcuBeds": 55,
+      "availableIcuBeds": 10,
+      "availableDoctors": 90,
+      "specialization": "Cardiology, Neurology, Oncology, Orthopaedics",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "h25",
+      "name": "Medanta The Medicity",
+      "location": "Sector 38, Gurugram, Haryana",
+      "contact": "0124 4141 414",
+      "lat": 28.4437,
+      "lng": 77.0308,
+      "totalBeds": 1600,
+      "availableBeds": 220,
+      "totalIcuBeds": 150,
+      "availableIcuBeds": 28,
+      "availableDoctors": 200,
+      "specialization": "Cardiac Surgery, Neurosciences, Oncology, Transplant",
+      "emergencyReady": true,
+      "lastUpdated": "2026-04-20T00:00:00.000Z"
     }
   ],
   "appointments": [
     {
       "id": "a1",
       "patientId": "u1",
-      "patientName": "Jane Doe",
+      "patientName": "Priya Sharma",
       "hospitalId": "h1",
-      "hospitalName": "City General Hospital",
-      "date": "2026-04-01",
+      "hospitalName": "KEM Hospital",
+      "date": "2026-04-30",
       "time": "10:00 AM",
       "reason": "Chest Pain Assessment",
-      "status": "accepted"
+      "status": "accepted",
+      "createdAt": "2026-04-20T00:00:00.000Z"
+    },
+    {
+      "id": "a2",
+      "patientId": "u2",
+      "patientName": "Rahul Mehta",
+      "hospitalId": "h3",
+      "hospitalName": "Narayana Health City",
+      "date": "2026-05-02",
+      "time": "2:00 PM",
+      "reason": "Cardiac Consultation",
+      "status": "pending",
+      "createdAt": "2026-04-20T01:00:00.000Z"
     }
   ]
 }

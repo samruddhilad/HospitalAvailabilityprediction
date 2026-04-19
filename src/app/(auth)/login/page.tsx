@@ -59,8 +59,8 @@ export default function LoginPage() {
   };
 
   const fillDemo = (role: Role) => {
-    if (role === 'patient') { setSiEmail('jane@example.com'); setSiPassword('password'); }
-    else                    { setSiEmail('admin@citygeneral.com'); setSiPassword('password'); }
+    if (role === 'patient') { setSiEmail('priya@example.com'); setSiPassword('password'); }
+    else                    { setSiEmail('admin@kemhospital.com'); setSiPassword('password'); }
   };
 
   const switchMode = (m: Mode) => { setMode(m); setError(''); };
