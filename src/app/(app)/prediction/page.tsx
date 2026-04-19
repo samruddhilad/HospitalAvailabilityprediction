@@ -1,136 +1,93 @@
 "use client";
 
-import { useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { api } from '@/lib/api';
+import React, { useMemo } from 'react';
+import { useApp } from '@/contexts/AppContext';
 import styles from './Prediction.module.css';
 
-interface Msg {
-  role: 'user' | 'ai';
-  text: string;
-  triage?: { level: string; message: string; action: string };
-}
+export default function PredictionModule() {
+  const { hospitals } = useApp();
 
-const SUGGESTIONS = [
-  'I have severe chest pain',
-  'High fever with chills',
-  'Broken arm after a fall',
-  'Mild headache and fatigue',
-  'Difficulty breathing',
-];
+  // Create a mock "AI Prediction Score" based on current availability + mock random factor
+  const predictions = useMemo(() => {
+    return hospitals.map(h => {
+      const currentAvail = h.totalBeds > 0 ? (h.availableBeds / h.totalBeds) * 100 : 0;
+      const icuAvail = h.totalIcuBeds > 0 ? (h.availableIcuBeds / h.totalIcuBeds) * 100 : 0;
+      
+      // AI magic formula for demonstration
+      const predictionScore = (currentAvail * 0.6) + (icuAvail * 0.3) + (h.availableDoctors > 5 ? 10 : 0);
+      
+      return {
+        ...h,
+        predictionScore: Math.min(100, Math.round(predictionScore)),
+        predictedLoadTomorrow: Math.min(100, Math.round(100 - currentAvail + (Math.random() * 20 - 10)))
+      };
+    }).sort((a, b) => b.predictionScore - a.predictionScore);
+  }, [hospitals]);
 
-const levelClass: Record<string, string> = {
-  Red: styles.red, Yellow: styles.yellow, Green: styles.green,
-};
-
-export default function PredictionPage() {
-  const router = useRouter();
-  const [messages, setMessages] = useState<Msg[]>([{
-    role: 'ai',
-    text: "Hello! I'm MediRoute AI, your intelligent triage assistant. Describe your symptoms in detail and I'll assess the urgency and guide you to the right care."
-  }]);
-  const [input, setInput]     = useState('');
-  const [loading, setLoading] = useState(false);
-  const bottomRef             = useRef<HTMLDivElement>(null);
-
-  const scrollBottom = () => setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 60);
-
-  const send = async (text?: string) => {
-    const query = (text ?? input).trim();
-    if (!query) return;
-    setInput('');
-    setMessages(p => [...p, { role: 'user', text: query }]);
-    setLoading(true);
-    scrollBottom();
-    try {
-      const res = await api.predictTriage(query);
-      setMessages(p => [...p, {
-        role: 'ai',
-        text: res.message,
-        triage: { level: res.level, message: res.message, action: res.action }
-      }]);
-    } catch {
-      setMessages(p => [...p, { role: 'ai', text: "Sorry — I couldn't reach the triage service. Please try again." }]);
-    } finally {
-      setLoading(false);
-      scrollBottom();
-    }
-  };
-
-  const handleKey = (e: React.KeyboardEvent) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+  const recommended = predictions[0];
 
   return (
     <div className={styles.page}>
-      <div className={styles.hero}>
-        <div className={styles.heroLabel}>🤖 AI Triage</div>
-        <h1 className={styles.heroTitle}>Symptom Assessment</h1>
-        <p className={styles.heroSubtitle}>Describe what you're feeling — get immediate triage guidance.</p>
+      <div className={styles.header}>
+        <h2>MediRoute AI Engine</h2>
+        <p>Predictive analytics for hospital resource management and patient routing.</p>
       </div>
 
-      <div className={styles.chatCard}>
-        {/* Messages */}
-        <div className={styles.messages}>
-          {messages.map((m, i) => (
-            <div key={i} className={`${styles.bubble} ${styles[m.role]}`}>
-              <div className={`${styles.avatar} ${styles[m.role]}`}>
-                {m.role === 'ai' ? '⚕️' : '👤'}
-              </div>
-              <div className={styles.bubbleContent}>
-                {m.triage ? (
-                  <div className={styles.triageResult}>
-                    <span className={`${styles.levelPill} ${levelClass[m.triage.level]}`}>
-                      {m.triage.level === 'Red' ? '🔴' : m.triage.level === 'Yellow' ? '🟡' : '🟢'}{' '}
-                      Triage Level: {m.triage.level}
-                    </span>
-                    <p className={styles.triageMsg}>{m.triage.message}</p>
-                    <button className={styles.actionPill} onClick={() => router.push(m.triage!.level === 'Red' ? '/emergency' : '/search')}>
-                      {m.triage.action} →
-                    </button>
-                  </div>
-                ) : (
-                  <div className={styles.msgBubble}>{m.text}</div>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {loading && (
-            <div className={`${styles.bubble} ${styles.ai}`}>
-              <div className={`${styles.avatar} ${styles.ai}`}>⚕️</div>
-              <div className={styles.typing}>
-                <span className={styles.typingDot} />
-                <span className={styles.typingDot} />
-                <span className={styles.typingDot} />
-              </div>
-            </div>
-          )}
-          <div ref={bottomRef} />
+      {recommended && (
+        <div className={styles.recommendationCard}>
+          <div className={styles.aiBadge}>AI Recommended Routing</div>
+          <h3>Route to: {recommended.name}</h3>
+          <p className={styles.aiText}>
+            "AI recommends <strong>{recommended.name}</strong> because it has a high availability probability score of <strong>{recommended.predictionScore}%</strong> and sufficient medical staff."
+          </p>
         </div>
+      )}
 
-        {/* Suggestions (only shown at start) */}
-        {messages.length <= 1 && (
-          <div className={styles.suggestions}>
-            {SUGGESTIONS.map(s => (
-              <button key={s} className={styles.suggestion} onClick={() => send(s)}>{s}</button>
-            ))}
+      <div className={styles.grid}>
+        {predictions.map((p, i) => (
+          <div key={p.id} className={styles.predictCard}>
+            <div className={styles.cardTop}>
+              <h4>{p.name}</h4>
+              <span className={styles.rank}>#{i + 1} Choice</span>
+            </div>
+
+            <div className={styles.metric}>
+              <div className={styles.metricLabel}>
+                <span>Availability Score</span>
+                <span>{p.predictionScore}%</span>
+              </div>
+              <div className={styles.progressBg}>
+                <div 
+                  className={styles.progressFill} 
+                  style={{ 
+                    width: `${p.predictionScore}%`,
+                    background: p.predictionScore > 60 ? 'var(--success-500)' : (p.predictionScore > 30 ? 'var(--warning-500)' : 'var(--error-500)')
+                  }} 
+                />
+              </div>
+            </div>
+
+            <div className={styles.metric}>
+              <div className={styles.metricLabel}>
+                <span>Predicted Patient Load (24hr)</span>
+                <span>{p.predictedLoadTomorrow}%</span>
+              </div>
+              <div className={styles.progressBg}>
+                <div 
+                  className={styles.progressFill} 
+                  style={{ 
+                    width: `${p.predictedLoadTomorrow}%`,
+                    background: p.predictedLoadTomorrow > 80 ? 'var(--error-500)' : 'var(--primary)'
+                  }} 
+                />
+              </div>
+            </div>
+            
+            <div className={styles.cardFooter}>
+              <span>Status: {p.predictionScore > 50 ? 'Optimal' : 'Overburdened'}</span>
+            </div>
           </div>
-        )}
-
-        {/* Input */}
-        <div className={styles.inputRow}>
-          <input
-            type="text"
-            className={styles.chatInput}
-            placeholder="Describe your symptoms…"
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={handleKey}
-            disabled={loading}
-          />
-          <button className={styles.sendBtn} onClick={() => send()} disabled={loading || !input.trim()}>
-            ➤
-          </button>
-        </div>
+        ))}
       </div>
     </div>
   );

@@ -1,300 +1,179 @@
-/* ===================== PAGE ===================== */
 .page {
-  max-width: 1100px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-/* ---- Top Hero Strip ---- */
 .hero {
-  background: var(--gradient-hero);
-  border-radius: var(--radius-2xl);
-  padding: 40px 48px;
-  margin-bottom: 40px;
-  position: relative;
-  overflow: hidden;
-  color: #e8faf9;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(45,212,191,0.25) 0%, transparent 70%);
-  right: -80px;
-  top: -80px;
-  pointer-events: none;
-}
-
-.heroLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(45,212,191,0.15);
-  border: 1px solid rgba(45,212,191,0.25);
-  color: var(--brand-300);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 14px;
-  border-radius: var(--radius-full);
-  margin-bottom: 16px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--outline_variant);
+  border-left: 4px solid var(--primary);
 }
 
 .heroTitle {
-  font-size: 2.4rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 2rem;
   margin-bottom: 8px;
-  color: #ffffff;
 }
 
 .heroSubtitle {
-  color: rgba(232,250,249,0.65);
-  font-size: 1rem;
+  color: var(--on_surface_variant);
 }
 
-/* ---- Stats Row ---- */
-.statsRow {
+.statsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
-  margin-bottom: 40px;
 }
 
 .statCard {
-  background: var(--surface_container_lowest);
+  background: var(--surface);
   border: 1px solid var(--outline_variant);
-  border-radius: var(--radius-xl);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  padding: 24px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s, box-shadow 0.2s;
-  position: relative;
-  overflow: hidden;
-}
-
-.statCard::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--gradient-brand);
-  border-radius: var(--radius-full);
 }
 
 .statCard:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-.statIconRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
 .statIcon {
-  width: 44px;
-  height: 44px;
+  font-size: 2rem;
+  background: var(--primary_container);
+  width: 56px;
+  height: 56px;
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  flex-shrink: 0;
 }
 
-.statBadge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-}
-
-.statBadge.up {
-  background: color-mix(in srgb, var(--tertiary) 12%, transparent);
-  color: var(--tertiary);
-}
-
-.statBadge.warn {
-  background: color-mix(in srgb, var(--gold-500) 12%, transparent);
-  color: var(--gold-600);
-}
-
-.statValue {
-  font-size: 2.6rem;
-  font-weight: 800;
-  font-family: var(--font-family-display);
-  color: var(--on_surface);
-  line-height: 1;
-  margin-bottom: 4px;
+.statInfo {
+  display: flex;
+  flex-direction: column;
 }
 
 .statLabel {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--on_surface_variant);
   font-weight: 500;
 }
 
-/* ---- Section header ---- */
-.sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.sectionTitle {
-  font-size: 1.35rem;
+.statValue {
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--on_surface);
 }
 
-.sectionBadge {
-  background: color-mix(in srgb, var(--primary) 10%, transparent);
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 5px 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+.statValue small {
+  font-size: 1rem;
+  color: var(--on_surface_variant);
 }
 
-/* ---- Appointment cards ---- */
-.appointmentList {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Charts */
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.appointCard {
-  background: var(--surface_container_lowest);
+@media (max-width: 1024px) {
+  .chartsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartCard {
+  background: var(--surface);
   border: 1px solid var(--outline_variant);
   border-radius: var(--radius-lg);
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.appointCard:hover {
-  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-  box-shadow: var(--shadow-md);
+.chartCard h3 {
+  margin-bottom: 24px;
+  font-size: 1.25rem;
 }
 
-.patientAvatar {
-  width: 44px;
-  height: 44px;
+.barGraphContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.barLabel {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.barBackground {
+  background: var(--surface_container);
   border-radius: var(--radius-full);
-  background: var(--gradient-brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  flex-shrink: 0;
+  height: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
 }
 
-.appointInfo {
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-in-out;
+}
+
+.chartDesc {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--on_surface_variant);
+}
+
+.hospitalList {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 16px;
+}
+
+.hospitalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hospitalRow span {
+  width: 140px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.miniBarBg {
   flex: 1;
-}
-
-.appointDetails {}
-
-.patientName {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--on_surface);
-  margin-bottom: 3px;
-}
-
-.appointMeta {
-  font-size: 0.83rem;
-  color: var(--on_surface_variant);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.metaDot { color: var(--outline); }
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.chip {
-  padding: 5px 14px;
+  background: var(--surface_container);
+  height: 10px;
   border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  overflow: hidden;
 }
 
-.chip.pending {
-  background: color-mix(in srgb, var(--gold-500) 14%, transparent);
-  color: var(--gold-600);
-  border: 1px solid color-mix(in srgb, var(--gold-500) 30%, transparent);
+.miniBarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-in-out;
 }
 
-.chip.accepted {
-  background: color-mix(in srgb, var(--tertiary) 12%, transparent);
-  color: var(--tertiary);
-  border: 1px solid color-mix(in srgb, var(--tertiary) 30%, transparent);
-}
-
-.chip.rejected {
-  background: color-mix(in srgb, var(--error) 10%, transparent);
-  color: var(--error);
-  border: 1px solid color-mix(in srgb, var(--error) 25%, transparent);
-}
-
-.btnAccept {
-  padding: 8px 20px;
-  border-radius: var(--radius-md);
-  background: var(--gradient-brand);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: none;
-  transition: opacity 0.18s, transform 0.18s;
-  font-family: var(--font-family-body);
-}
-
-.btnAccept:hover { opacity: 0.88; transform: scale(1.02); }
-
-.btnReject {
-  padding: 8px 20px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid color-mix(in srgb, var(--error) 40%, transparent);
-  background: color-mix(in srgb, var(--error) 6%, transparent);
-  color: var(--error);
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.18s;
-  font-family: var(--font-family-body);
-}
-
-.btnReject:hover { background: color-mix(in srgb, var(--error) 14%, transparent); }
-
-.emptyState {
-  text-align: center;
-  padding: 60px 24px;
+.miniPercent {
+  width: 70px !important;
+  text-align: right;
   color: var(--on_surface_variant);
 }
-
-.emptyIcon { font-size: 3rem; margin-bottom: 12px; }

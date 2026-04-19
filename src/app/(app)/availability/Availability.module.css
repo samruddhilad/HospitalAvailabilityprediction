@@ -1,206 +1,193 @@
-.page { max-width: 760px; margin: 0 auto; }
-
-/* ---- Header ---- */
-.hero { margin-bottom: 32px; }
-
-.heroLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: color-mix(in srgb, var(--primary) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 14px;
-  border-radius: var(--radius-full);
-  margin-bottom: 14px;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.heroTitle {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--on_surface);
-  letter-spacing: -0.03em;
-  margin-bottom: 6px;
+.header h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
 }
 
-.heroSubtitle { color: var(--on_surface_variant); font-size: 1rem; }
+.header p {
+  color: var(--on_surface_variant);
+}
 
-/* ---- Card ---- */
-.card {
-  background: var(--surface_container_lowest);
+.content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar h3 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: var(--on_surface_variant);
+}
+
+.hospitalList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hospitalItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--surface);
   border: 1px solid var(--outline_variant);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.hospitalItem:hover {
+  background: var(--surface_container_low);
+}
+
+.hospitalItem.active {
+  border-color: var(--primary);
+  background: var(--primary_container);
+  color: var(--on_primary_container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.hospitalItem small {
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+/* Form Panel */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline_variant);
+  border-radius: var(--radius-lg);
+  padding: 32px;
   box-shadow: var(--shadow-sm);
 }
 
-/* ---- Tabs ---- */
-.tabs {
+.cardHeader {
   display: flex;
-  border-bottom: 1px solid var(--outline_variant);
-}
-
-.tab {
-  flex: 1;
-  padding: 16px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: var(--on_surface_variant);
-  font-family: var(--font-family-body);
-  transition: color 0.18s, background 0.18s;
-}
-
-.tab:hover { background: var(--surface_container_low); }
-
-.tab.active {
-  color: var(--primary);
-  border-bottom: 2px solid var(--primary);
-  background: color-mix(in srgb, var(--primary) 5%, transparent);
-}
-
-/* ---- Section ---- */
-.section {
-  padding: 32px 36px;
-}
-
-.sectionHeader {
-  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  border-bottom: 1px solid var(--outline_variant);
+  padding-bottom: 24px;
   margin-bottom: 24px;
 }
 
-.sectionIcon {
-  width: 40px; height: 40px;
-  border-radius: var(--radius-md);
-  background: var(--gradient-brand);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem;
-  box-shadow: 0 4px 12px rgba(13,148,136,0.3);
+.cardHeader h3 {
+  font-size: 1.5rem;
 }
 
-.sectionTitle {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--on_surface);
+.timestamp {
+  font-size: 0.85rem;
+  color: var(--on_surface_variant);
 }
 
-/* ---- Controls ---- */
-.controls { display: flex; gap: 24px; flex-wrap: wrap; }
+.alertSuccess {
+  background: var(--success-400); /* Soft green */
+  color: #14532d;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+}
 
-.control {
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formGroup {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1;
-  min-width: 130px;
 }
 
-.controlLabel {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--on_surface_variant);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.formGroup label {
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-.controlInput {
+.formGroup input {
   padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--outline_variant);
-  background: var(--surface);
-  color: var(--on_surface);
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-family: var(--font-family-display);
-  width: 100%;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--outline_variant);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: all 0.2s;
+  background: var(--background);
 }
 
-.controlInput:focus {
+.formGroup input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: 0 0 0 3px var(--primary_container);
 }
 
-.divider { height: 1px; background: var(--outline_variant); margin: 0; }
-
-/* ---- Bed Gauge ---- */
-.gauge {
-  margin-top: 16px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: var(--surface_container_high);
-  overflow: hidden;
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface_container_low);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--outline_variant);
+  margin-top: 26px; /* align with inputs that have labels */
 }
 
-.gaugeFill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--gradient-brand);
-  transition: width 0.4s ease;
+@media (max-width: 600px) {
+  .checkboxGroup { margin-top: 0; }
 }
 
-.gaugeWarn  { background: var(--gradient-gold) !important; }
-.gaugeCrit  { background: var(--error) !important; }
-
-.gaugeLabel {
-  font-size: 0.8rem;
-  color: var(--on_surface_variant);
-  margin-top: 6px;
+.checkboxGroup input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
 }
 
-/* ---- Save ---- */
-.saveRow {
-  padding: 24px 36px;
-  border-top: 1px solid var(--outline_variant);
-}
-
-.saveBtn {
-  width: 100%;
-  padding: 15px;
-  border-radius: var(--radius-md);
-  background: var(--gradient-brand);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  font-family: var(--font-family-body);
-  box-shadow: 0 6px 20px rgba(13,148,136,0.35);
-  letter-spacing: 0.01em;
-  transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
-}
-
-.saveBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(13,148,136,0.45); }
-.saveBtn:active { transform: translateY(0); }
-.saveBtn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-
-.toast {
-  position: fixed;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--on_surface);
-  color: var(--surface);
-  padding: 14px 28px;
-  border-radius: var(--radius-full);
+.checkboxGroup label {
   font-weight: 600;
-  font-size: 0.95rem;
-  box-shadow: var(--shadow-lg);
-  z-index: 900;
-  animation: toastIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  cursor: pointer;
 }
 
-@keyframes toastIn {
-  from { opacity: 0; transform: translate(-50%, 20px); }
-  to   { opacity: 1; transform: translate(-50%, 0); }
+.updateBtn {
+  background: var(--primary);
+  color: var(--on_primary);
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  transition: background 0.2s;
+}
+
+.updateBtn:hover {
+  background: var(--brand-700);
 }

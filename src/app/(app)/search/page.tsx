@@ -1,215 +1,152 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { api } from '@/lib/api';
+import React, { useState, useMemo } from 'react';
 import { useApp } from '@/contexts/AppContext';
-import { useRouter } from 'next/navigation';
 import styles from './Search.module.css';
 
-interface Hospital {
-  id: string; name: string; location: string;
-  specialties: string[]; distance: string;
-  beds: { icu: { total: number; occupied: number }; general: { total: number; occupied: number } };
-}
+export default function SearchHospital() {
+  const { hospitals } = useApp();
 
-function bedColor(avail: number, total: number) {
-  const ratio = avail / total;
-  if (ratio > 0.25) return styles.ok;
-  if (ratio > 0.05) return styles.warn;
-  return styles.crit;
-}
+  const [location, setLocation] = useState('Mumbai');
+  const [facility, setFacility] = useState('Any');
 
-export default function SearchPage() {
-  const { user } = useApp();
-  const router = useRouter();
-  const [hospitals, setHospitals] = useState<Hospital[]>([]);
-  const [filtered, setFiltered]   = useState<Hospital[]>([]);
-  const [query, setQuery]         = useState('');
-  const [loading, setLoading]     = useState(true);
-
-  // booking modal state
-  const [target, setTarget]   = useState<Hospital | null>(null);
-  const [date, setDate]       = useState('');
-  const [time, setTime]       = useState('');
-  const [reason, setReason]   = useState('');
-  const [bookState, setBookState] = useState<'idle'|'loading'|'success'|'error'>('idle');
-  const [bookError, setBookError] = useState('');
-
-  useEffect(() => {
-    if (!user) { router.push('/login'); return; }
-    api.getHospitals()
-      .then(d => { setHospitals(d); setFiltered(d); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [user, router]);
-
-  const handleSearch = (q: string) => {
-    setQuery(q);
-    if (!q.trim()) { setFiltered(hospitals); return; }
-    const lq = q.toLowerCase();
-    setFiltered(hospitals.filter(h =>
-      h.name.toLowerCase().includes(lq) ||
-      h.location.toLowerCase().includes(lq) ||
-      h.specialties.some(s => s.toLowerCase().includes(lq))
-    ));
+  // Simple hardcoded distance mock for demo purposes based on static coordinates
+  const calculateMockDistance = (lat: number, lng: number) => {
+    // Just returning a random distance constraint between 1 - 15 km based on the id length
+    return (((lat * 10) % 15) + 1).toFixed(1);
   };
 
-  const openModal = (h: Hospital) => {
-    setTarget(h);
-    setDate(''); setTime(''); setReason('');
-    setBookState('idle'); setBookError('');
-  };
+  const filteredHospitals = useMemo(() => {
+    return hospitals.filter(h => {
+      // Mock search logic
+      if (facility === 'ICU' && h.availableIcuBeds === 0) return false;
+      if (facility === 'Emergency' && !h.emergencyReady) return false;
+      return true;
+    }).sort((a, b) => {
+      const distA = parseFloat(calculateMockDistance(a.lat, a.lng));
+      const distB = parseFloat(calculateMockDistance(b.lat, b.lng));
+      return distA - distB;
+    });
+  }, [hospitals, facility]);
 
-  const closeModal = () => {
-    setTarget(null);
-    setBookState('idle');
-  };
+  const recommendedHospital = filteredHospitals.length > 0 ? filteredHospitals[0] : null;
 
-  const submitBooking = async () => {
-    if (!user || !target) return;
-    if (!date || !time || !reason.trim()) { setBookError('Please fill in all fields.'); return; }
-    setBookState('loading'); setBookError('');
-    try {
-      await api.createAppointment({
-        patientId: user.id, patientName: user.name,
-        hospitalId: target.id, hospitalName: target.name,
-        date, time, reason,
-      });
-      setBookState('success');
-      setTimeout(closeModal, 2500);
-    } catch (e: any) {
-      setBookState('error');
-      setBookError(e.message || 'Booking failed. Please try again.');
-    }
-  };
-
-  if (loading) return <div className={styles.page} style={{ padding: '40px', color: 'var(--on_surface_variant)' }}>Loading hospitals…</div>;
+  // Generate OpenStreetMap URL for the recommended hospital, or a default
+  const mapCenterLat = recommendedHospital ? recommendedHospital.lat : 19.0760;
+  const mapCenterLng = recommendedHospital ? recommendedHospital.lng : 72.8777;
+  const bbox = `${mapCenterLng - 0.05},${mapCenterLat - 0.05},${mapCenterLng + 0.05},${mapCenterLat + 0.05}`;
+  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${mapCenterLat},${mapCenterLng}`;
 
   return (
     <div className={styles.page}>
-      {/* Header */}
-      <div className={styles.hero}>
-        <div className={styles.heroLabel}>🔍 Hospital Search</div>
-        <h1 className={styles.heroTitle}>Find the Right Facility</h1>
-        <p className={styles.heroSubtitle}>Search by name, location or specialty — see live bed availability.</p>
+      <div className={styles.header}>
+        <h2>Hospital Search & Routing</h2>
+        <p>Find the nearest healthcare facilities based on real-time availability.</p>
       </div>
 
-      {/* Search */}
-      <div className={styles.searchRow}>
-        <div className={styles.searchWrap}>
-          <span className={styles.searchIcon}>🔍</span>
-          <input
-            type="text"
-            className={styles.searchInput}
-            placeholder="Search hospitals, specialties…"
-            value={query}
-            onChange={e => handleSearch(e.target.value)}
-          />
-        </div>
-      </div>
-
-      {/* List */}
-      <div className={styles.list}>
-        {filtered.length === 0 && (
-          <div className={styles.noResults}>No hospitals match your search. Try a different term.</div>
+      {/* Map Section */}
+      <div className={styles.mapContainer}>
+        <iframe 
+          width="100%" 
+          height="100%" 
+          frameBorder="0" 
+          scrolling="no" 
+          marginHeight={0} 
+          marginWidth={0} 
+          src={mapSrc} 
+          className={styles.mapIframe}
+          title="Nearest Hospital Map"
+        />
+        {recommendedHospital && (
+          <div className={styles.mapFloatCard}>
+            <div className={styles.routeBadge}>Recommended Route</div>
+            <h4>{recommendedHospital.name}</h4>
+            <p>Distance: {calculateMockDistance(recommendedHospital.lat, recommendedHospital.lng)} km</p>
+            <button className={styles.navBtn}>Start Navigation ↗</button>
+          </div>
         )}
-        {filtered.map(h => {
-          const icuAvail = h.beds.icu.total - h.beds.icu.occupied;
-          const genAvail = h.beds.general.total - h.beds.general.occupied;
-          return (
-            <div key={h.id} className={styles.card}>
-              <div className={styles.cardLeft}>
-                <div className={styles.cardIconRow}>
-                  <div className={styles.hIcon}>🏥</div>
-                  <div>
-                    <div className={styles.hName}>{h.name}</div>
-                    <div className={styles.hLocation}>📍 {h.location}</div>
-                  </div>
-                </div>
-                <div className={styles.tags}>
-                  {h.specialties.map(s => <span key={s} className={styles.tag}>{s}</span>)}
-                </div>
-                <div className={styles.beds}>
-                  <div className={styles.bedItem}>
-                    <span className={styles.bedLabel}>ICU Beds</span>
-                    <span className={`${styles.bedValue} ${bedColor(icuAvail, h.beds.icu.total)}`}>
-                      {icuAvail}
-                    </span>
-                    <span className={styles.bedSub}>of {h.beds.icu.total} available</span>
-                  </div>
-                  <div className={styles.bedItem}>
-                    <span className={styles.bedLabel}>General Ward</span>
-                    <span className={`${styles.bedValue} ${bedColor(genAvail, h.beds.general.total)}`}>
-                      {genAvail}
-                    </span>
-                    <span className={styles.bedSub}>of {h.beds.general.total} available</span>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cardRight}>
-                <div className={styles.distancePill}>📍 {h.distance}</div>
-                <button className={styles.bookBtn} onClick={() => openModal(h)}>
-                  Book Appointment →
-                </button>
-              </div>
-            </div>
-          );
-        })}
       </div>
 
-      {/* Booking Modal */}
-      {target && (
-        <div className={styles.overlay} onClick={e => { if (e.target === e.currentTarget) closeModal(); }}>
-          <div className={styles.modal}>
-            {bookState === 'success' ? (
-              <div className={styles.successState}>
-                <div className={styles.successIcon}>🎉</div>
-                <div className={styles.successTitle}>Booking Confirmed!</div>
-                <div className={styles.successSub}>
-                  Your request has been sent to {target.name}. You'll hear back shortly.
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className={styles.modalHeader}>
-                  <div className={styles.modalTitle}>Book Appointment</div>
-                  <div className={styles.modalSub}>{target.name}</div>
-                </div>
+      <div className={styles.layoutColumns}>
+        {/* Filters */}
+        <div className={styles.filterBase}>
+          <h3>Search Filters</h3>
+          <div className={styles.formGroup}>
+            <label>Current Location</label>
+            <input 
+              type="text" 
+              value={location} 
+              onChange={e => setLocation(e.target.value)} 
+              placeholder="Enter your location..." 
+            />
+          </div>
 
-                {bookError && (
-                  <div style={{ color: 'var(--error)', fontSize: '0.88rem', marginBottom: '16px',
-                    background: 'color-mix(in srgb, var(--error) 8%, transparent)',
-                    padding: '10px 14px', borderRadius: 'var(--radius-md)' }}>
-                    ⚠️ {bookError}
-                  </div>
-                )}
-
-                <div className={styles.field}>
-                  <label>Date</label>
-                  <input type="date" value={date} onChange={e => setDate(e.target.value)}
-                    min={new Date().toISOString().split('T')[0]} />
-                </div>
-                <div className={styles.field}>
-                  <label>Preferred Time</label>
-                  <input type="time" value={time} onChange={e => setTime(e.target.value)} />
-                </div>
-                <div className={styles.field}>
-                  <label>Reason for Visit</label>
-                  <input type="text" placeholder="e.g. Cardiac consultation, follow-up…"
-                    value={reason} onChange={e => setReason(e.target.value)} />
-                </div>
-
-                <div className={styles.modalActions}>
-                  <button className={styles.btnCancel} onClick={closeModal}>Cancel</button>
-                  <button className={styles.btnConfirm} onClick={submitBooking} disabled={bookState === 'loading'}>
-                    {bookState === 'loading' ? 'Booking…' : 'Confirm Booking'}
-                  </button>
-                </div>
-              </>
-            )}
+          <div className={styles.formGroup}>
+            <label>Required Facility</label>
+            <select value={facility} onChange={e => setFacility(e.target.value)}>
+              <option value="Any">General Checkup (Any)</option>
+              <option value="ICU">Available ICU Beds</option>
+              <option value="Emergency">24/7 Emergency Ward</option>
+            </select>
           </div>
         </div>
-      )}
+
+        {/* Results Table */}
+        <div className={styles.resultsBase}>
+          <div className={styles.tableResponsive}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Hospital Name</th>
+                  <th>Distance</th>
+                  <th>Total Beds</th>
+                  <th>ICU Beds</th>
+                  <th>Doctors</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredHospitals.map(h => {
+                  let statusStr = "Available";
+                  let statusClass = "statusGreen";
+
+                  const fillRatio = (h.totalBeds - h.availableBeds) / h.totalBeds;
+                  if (fillRatio > 0.9) {
+                    statusStr = "Full";
+                    statusClass = "statusRed";
+                  } else if (fillRatio > 0.7) {
+                    statusStr = "Limited";
+                    statusClass = "statusYellow";
+                  }
+
+                  return (
+                    <tr key={h.id}>
+                      <td className={styles.hospName}>
+                        <strong>{h.name}</strong>
+                        {h.emergencyReady && <span className={styles.emgIcon}>🚨</span>}
+                      </td>
+                      <td>{calculateMockDistance(h.lat, h.lng)} km</td>
+                      <td>{h.availableBeds} / {h.totalBeds}</td>
+                      <td>{h.availableIcuBeds} / {h.totalIcuBeds}</td>
+                      <td>{h.availableDoctors}</td>
+                      <td>
+                        <span className={`${styles.statusBadge} ${styles[statusClass]}`}>
+                          {statusStr}
+                        </span>
+                      </td>
+                    </tr>
+                  )
+                })}
+                {filteredHospitals.length === 0 && (
+                  <tr>
+                    <td colSpan={6} style={{textAlign: 'center', padding: '24px'}}>No hospitals found matching criteria.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,158 +1,146 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useApp } from '@/contexts/AppContext';
-import { api } from '@/lib/api';
-import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
+import { useApp, Hospital } from '@/contexts/AppContext';
 import styles from './Availability.module.css';
 
-interface BedsData {
-  icu: { total: number; occupied: number };
-  general: { total: number; occupied: number };
-}
+export default function Availability() {
+  const { hospitals, updateHospital } = useApp();
+  const [selectedId, setSelectedId] = useState<string>(hospitals[0]?.id || '');
+  
+  const selectedHospital = hospitals.find(h => h.id === selectedId);
 
-function getBedFillClass(avail: number, total: number) {
-  if (total === 0) return '';
-  const ratio = avail / total;
-  if (ratio > 0.25) return '';
-  if (ratio > 0.05) return styles.gaugeWarn;
-  return styles.gaugeCrit;
-}
+  const [formData, setFormData] = useState({
+    availableBeds: selectedHospital?.availableBeds || 0,
+    availableIcuBeds: selectedHospital?.availableIcuBeds || 0,
+    availableDoctors: selectedHospital?.availableDoctors || 0,
+    emergencyReady: selectedHospital?.emergencyReady || false
+  });
 
-export default function AvailabilityPage() {
-  const { user } = useApp();
-  const router = useRouter();
-  const [beds, setBeds] = useState<BedsData>({ icu: { total: 20, occupied: 0 }, general: { total: 100, occupied: 0 } });
-  const [loading, setLoading]   = useState(true);
-  const [saving, setSaving]     = useState(false);
-  const [toast, setToast]       = useState('');
-  const [tab, setTab]           = useState<'icu'|'general'>('icu');
-
-  const showToast = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3000);
-  };
-
-  useEffect(() => {
-    if (!user) { router.push('/login'); return; }
-    if (user.role !== 'hospital') { router.push('/search'); return; }
-
-    api.getHospitals().then(hospitals => {
-      const h = hospitals.find((h: any) => h.id === user.hospitalId);
-      if (h) setBeds(h.beds);
-    }).catch(() => {}).finally(() => setLoading(false));
-  }, [user, router]);
-
-  const update = (cat: 'icu'|'general', field: 'total'|'occupied', val: string) => {
-    const n = Math.max(0, parseInt(val) || 0);
-    setBeds(prev => ({ ...prev, [cat]: { ...prev[cat], [field]: n } }));
-  };
-
-  const handleSave = async () => {
-    if (!user?.hospitalId) return;
-    // Validation
-    if (beds.icu.occupied > beds.icu.total) { showToast('⚠️ ICU occupied cannot exceed total'); return; }
-    if (beds.general.occupied > beds.general.total) { showToast('⚠️ General occupied cannot exceed total'); return; }
-    setSaving(true);
-    try {
-      await api.updateBeds(user.hospitalId, {
-        icu_total: beds.icu.total,
-        icu_occupied: beds.icu.occupied,
-        general_total: beds.general.total,
-        general_occupied: beds.general.occupied,
+  // Keep form in sync if selection changes
+  React.useEffect(() => {
+    if (selectedHospital) {
+      setFormData({
+        availableBeds: selectedHospital.availableBeds,
+        availableIcuBeds: selectedHospital.availableIcuBeds,
+        availableDoctors: selectedHospital.availableDoctors,
+        emergencyReady: selectedHospital.emergencyReady
       });
-      showToast('✅ Bed data published successfully!');
-    } catch {
-      showToast('❌ Failed to save. Please try again.');
-    } finally {
-      setSaving(false);
     }
+  }, [selectedId, selectedHospital]);
+
+  const [updated, setUpdated] = useState(false);
+
+  const handleUpdate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedId) return;
+
+    updateHospital(selectedId, {
+      availableBeds: parseInt(formData.availableBeds as any) || 0,
+      availableIcuBeds: parseInt(formData.availableIcuBeds as any) || 0,
+      availableDoctors: parseInt(formData.availableDoctors as any) || 0,
+      emergencyReady: formData.emergencyReady
+    });
+
+    setUpdated(true);
+    setTimeout(() => setUpdated(false), 3000);
   };
 
-  if (loading) return <div className={styles.page} style={{ color: 'var(--on_surface_variant)', padding: '40px' }}>Loading…</div>;
-
-  const cat = beds[tab];
-  const avail = cat.total - cat.occupied;
-  const fillPct = cat.total > 0 ? Math.max(0, (avail / cat.total) * 100) : 0;
+  if (hospitals.length === 0) {
+    return <div className={styles.page}>No hospitals registered.</div>;
+  }
 
   return (
     <div className={styles.page}>
-      <div className={styles.hero}>
-        <div className={styles.heroLabel}>🛏️ Capacity Manager</div>
-        <h1 className={styles.heroTitle}>Bed Availability</h1>
-        <p className={styles.heroSubtitle}>Live updates — patients see changes instantly on the search page.</p>
+      <div className={styles.header}>
+        <h2>Update Hospital Availability</h2>
+        <p>Manage real-time bed and resource availability for your facility.</p>
       </div>
 
-      <div className={styles.card}>
-        {/* Tabs */}
-        <div className={styles.tabs}>
-          <button className={`${styles.tab} ${tab === 'icu' ? styles.active : ''}`} onClick={() => setTab('icu')}>
-            🚨 ICU
-          </button>
-          <button className={`${styles.tab} ${tab === 'general' ? styles.active : ''}`} onClick={() => setTab('general')}>
-            🏥 General Ward
-          </button>
+      <div className={styles.content}>
+        <div className={styles.sidebar}>
+          <h3>Select Facility</h3>
+          <div className={styles.hospitalList}>
+            {hospitals.map(h => (
+              <button
+                key={h.id}
+                className={`${styles.hospitalItem} ${h.id === selectedId ? styles.active : ''}`}
+                onClick={() => setSelectedId(h.id)}
+              >
+                <strong>{h.name}</strong>
+                <small>Last updated: {new Date(h.lastUpdated).toLocaleTimeString()}</small>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionIcon}>{tab === 'icu' ? '🚨' : '🏥'}</div>
-            <div className={styles.sectionTitle}>{tab === 'icu' ? 'Intensive Care Unit (ICU)' : 'General Ward'}</div>
-          </div>
-
-          <div className={styles.controls}>
-            <div className={styles.control}>
-              <label className={styles.controlLabel}>Total Beds</label>
-              <input
-                type="number" min="0"
-                className={styles.controlInput}
-                value={cat.total}
-                onChange={e => update(tab, 'total', e.target.value)}
-              />
-            </div>
-            <div className={styles.control}>
-              <label className={styles.controlLabel}>Occupied Beds</label>
-              <input
-                type="number" min="0" max={cat.total}
-                className={styles.controlInput}
-                value={cat.occupied}
-                onChange={e => update(tab, 'occupied', e.target.value)}
-              />
-            </div>
-            <div className={styles.control} style={{ justifyContent: 'flex-end' }}>
-              <label className={styles.controlLabel}>Available Right Now</label>
-              <div style={{
-                fontSize: '2.4rem', fontWeight: 800,
-                fontFamily: 'var(--font-family-display)',
-                color: avail === 0 ? 'var(--error)' : avail < cat.total * 0.1 ? 'var(--gold-500)' : 'var(--tertiary)'
-              }}>
-                {avail}
+        <div className={styles.mainPanel}>
+          {selectedHospital && (
+            <div className={styles.card}>
+              <div className={styles.cardHeader}>
+                <h3>{selectedHospital.name} Update Panel</h3>
+                <span className={styles.timestamp}>Last sync: {new Date(selectedHospital.lastUpdated).toLocaleString()}</span>
               </div>
+
+              {updated && (
+                <div className={styles.alertSuccess}>
+                  ✅ Availability updated successfully in real-time.
+                </div>
+              )}
+
+              <form className={styles.form} onSubmit={handleUpdate}>
+                <div className={styles.row}>
+                  <div className={styles.formGroup}>
+                    <label>Available General Beds (out of {selectedHospital.totalBeds})</label>
+                    <input 
+                      type="number" 
+                      min="0" 
+                      max={selectedHospital.totalBeds}
+                      value={formData.availableBeds} 
+                      onChange={e => setFormData({...formData, availableBeds: e.target.value as any})}
+                    />
+                  </div>
+                  
+                  <div className={styles.formGroup}>
+                    <label>Available ICU Beds (out of {selectedHospital.totalIcuBeds})</label>
+                    <input 
+                      type="number" 
+                      min="0"
+                      max={selectedHospital.totalIcuBeds} 
+                      value={formData.availableIcuBeds} 
+                      onChange={e => setFormData({...formData, availableIcuBeds: e.target.value as any})}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.row}>
+                  <div className={styles.formGroup}>
+                    <label>Available Doctors on Call</label>
+                    <input 
+                      type="number" 
+                      min="0" 
+                      value={formData.availableDoctors} 
+                      onChange={e => setFormData({...formData, availableDoctors: e.target.value as any})}
+                    />
+                  </div>
+
+                  <div className={styles.checkboxGroup}>
+                    <input 
+                      type="checkbox" 
+                      id="emergency" 
+                      checked={formData.emergencyReady} 
+                      onChange={e => setFormData({...formData, emergencyReady: e.target.checked})}
+                    />
+                    <label htmlFor="emergency">Emergency Ward accepting Patients</label>
+                  </div>
+                </div>
+
+                <button type="submit" className={styles.updateBtn}>Save Updates</button>
+              </form>
             </div>
-          </div>
-
-          {/* Gauge */}
-          <div className={styles.gauge} style={{ marginTop: 24 }}>
-            <div
-              className={`${styles.gaugeFill} ${getBedFillClass(avail, cat.total)}`}
-              style={{ width: `${fillPct}%` }}
-            />
-          </div>
-          <div className={styles.gaugeLabel}>
-            {fillPct.toFixed(0)}% capacity available — {avail} of {cat.total} beds free
-          </div>
-        </div>
-
-        <div className={styles.divider} />
-
-        <div className={styles.saveRow}>
-          <button className={styles.saveBtn} onClick={handleSave} disabled={saving}>
-            {saving ? 'Publishing…' : '🚀  Publish Live Updates'}
-          </button>
+          )}
         </div>
       </div>
-
-      {toast && <div className={styles.toast}>{toast}</div>}
     </div>
   );
 }
