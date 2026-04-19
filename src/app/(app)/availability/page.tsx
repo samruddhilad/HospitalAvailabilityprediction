@@ -53,8 +53,8 @@ export default function Availability() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <h2>Update Hospital Availability</h2>
-        <p>Manage real-time bed and resource availability for your facility.</p>
+        <h2>Facility Status: Availability</h2>
+        <p>Manage real-time bed and resource data for precision patient routing.</p>
       </div>
 
       <div className={styles.content}>
@@ -78,7 +78,7 @@ export default function Availability() {
           {selectedHospital && (
             <div className={styles.card}>
               <div className={styles.cardHeader}>
-                <h3>{selectedHospital.name} Update Panel</h3>
+                <h3>Status Control: {selectedHospital.name}</h3>
                 <span className={styles.timestamp}>Last sync: {new Date(selectedHospital.lastUpdated).toLocaleString()}</span>
               </div>
 

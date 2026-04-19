@@ -42,11 +42,10 @@ export default function Dashboard() {
       <div className={styles.hero}>
         <div>
           <h1 className={styles.heroTitle}>MediRoute Analytics</h1>
-          <p className={styles.heroSubtitle}>Real-time overview of healthcare availability.</p>
+          <p className={styles.heroSubtitle}>Intelligent overview of healthcare availability.</p>
         </div>
       </div>
 
-      {/* Top Stats Cards */}
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
           <div className={styles.statIcon}>🏥</div>
@@ -89,16 +88,15 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Charts Section */}
       <div className={styles.chartsRow}>
         <div className={styles.chartCard}>
-          <h3>Hospital Resource Load</h3>
+          <h3>Resource Capacity</h3>
           <div className={styles.barGraphContainer}>
             <div className={styles.barLabel}>General Beds Load ({stats.loadPercentage}%)</div>
             <div className={styles.barBackground}>
               <div 
                 className={styles.barFill} 
-                style={{ width: `${stats.loadPercentage}%`, background: stats.loadPercentage > 80 ? 'var(--error)' : 'var(--primary)' }}
+                style={{ width: `${stats.loadPercentage}%`, backgroundColor: stats.loadPercentage > 80 ? 'var(--error)' : 'var(--primary)' }}
               />
             </div>
 
@@ -106,16 +104,16 @@ export default function Dashboard() {
             <div className={styles.barBackground}>
               <div 
                 className={styles.barFill} 
-                style={{ width: `${stats.icuLoadPercentage}%`, background: stats.icuLoadPercentage > 80 ? 'var(--error)' : 'var(--accent)' }}
+                style={{ width: `${stats.icuLoadPercentage}%`, backgroundColor: stats.icuLoadPercentage > 80 ? 'var(--error)' : 'var(--secondary)' }}
               />
             </div>
             
-            <p className={styles.chartDesc}>Overall city-wide hospital capacity.</p>
+            <p className={styles.chartDesc}>Overall healthcare capacity across the city.</p>
           </div>
         </div>
 
         <div className={styles.chartCard}>
-          <h3>Availability by Hospital</h3>
+          <h3>Hospital List</h3>
           <div className={styles.hospitalList}>
             {hospitals.map(h => {
               const bedPercent = Math.round((h.availableBeds / h.totalBeds) * 100);
@@ -127,11 +125,11 @@ export default function Dashboard() {
                        className={styles.miniBarFill} 
                        style={{ 
                          width: `${bedPercent}%`, 
-                         background: bedPercent < 20 ? 'var(--error-500)' : 'var(--success-500)' 
+                         backgroundColor: bedPercent < 20 ? 'var(--error)' : 'var(--tertiary)' 
                        }} 
                      />
                   </div>
-                  <span className={styles.miniPercent}>{bedPercent}% avail</span>
+                  <span className={styles.miniPercent}>{bedPercent}%</span>
                 </div>
               );
             })}

@@ -61,7 +61,7 @@ export default function SearchHospital() {
           <div className={styles.mapFloatCard}>
             <div className={styles.routeBadge}>Recommended Route</div>
             <h4>{recommendedHospital.name}</h4>
-            <p>Distance: {calculateMockDistance(recommendedHospital.lat, recommendedHospital.lng)} km</p>
+            <p className={styles.mono}>Distance: {calculateMockDistance(recommendedHospital.lat, recommendedHospital.lng)} km</p>
             <button className={styles.navBtn}>Start Navigation ↗</button>
           </div>
         )}
@@ -125,10 +125,10 @@ export default function SearchHospital() {
                         <strong>{h.name}</strong>
                         {h.emergencyReady && <span className={styles.emgIcon}>🚨</span>}
                       </td>
-                      <td>{calculateMockDistance(h.lat, h.lng)} km</td>
-                      <td>{h.availableBeds} / {h.totalBeds}</td>
-                      <td>{h.availableIcuBeds} / {h.totalIcuBeds}</td>
-                      <td>{h.availableDoctors}</td>
+                      <td className={styles.mono}>{calculateMockDistance(h.lat, h.lng)} km</td>
+                      <td className={styles.mono}>{h.availableBeds} / {h.totalBeds}</td>
+                      <td className={styles.mono}>{h.availableIcuBeds} / {h.totalIcuBeds}</td>
+                      <td className={styles.mono}>{h.availableDoctors}</td>
                       <td>
                         <span className={`${styles.statusBadge} ${styles[statusClass]}`}>
                           {statusStr}

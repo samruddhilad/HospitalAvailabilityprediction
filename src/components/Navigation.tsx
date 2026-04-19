@@ -7,13 +7,12 @@ import styles from './Navigation.module.css';
 import { useTheme } from './ThemeProvider';
 
 const navItems = [
-  { label: 'Dashboard',       path: '/dashboard',     icon: '📊' },
-  { label: 'Register Hospital',path: '/register',      icon: '🏥' },
-  { label: 'Update Availability',path: '/availability',icon: '🛏️' },
-  { label: 'Search Hospital', path: '/search',         icon: '🔍' },
-  { label: 'AI Prediction',   path: '/prediction',     icon: '🤖' },
-  { label: 'Emergency Help',  path: '/emergency',      icon: '🚨' },
-  { label: 'Reports',         path: '/reports',        icon: '📄' }
+  { label: 'Intelligence', path: '/dashboard',     icon: '📈' },
+  { label: 'Register',     path: '/register',      icon: '🏢' },
+  { label: 'Availability', path: '/availability',  icon: '⚡' },
+  { label: 'Routing',      path: '/search',         icon: '🗺️' },
+  { label: 'Prediction',   path: '/prediction',     icon: '🧠' },
+  { label: 'Emergency',    path: '/emergency',      icon: '🛡️' }
 ];
 
 export function Navigation({ className = '' }: { className?: string }) {
@@ -28,8 +27,8 @@ export function Navigation({ className = '' }: { className?: string }) {
           <div className={styles.logoMark}>
             <div className={styles.logoIcon}>⚕️</div>
             <div className={styles.logoText}>
-              <h2>MediRoute AI</h2>
-              <span>Hospital System</span>
+              <h2>Predictive Pulse</h2>
+              <span>Hospital AI System</span>
             </div>
           </div>
         </div>

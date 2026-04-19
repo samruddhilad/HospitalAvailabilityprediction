@@ -1,6 +1,14 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: 'patient' | 'hospital';
+  hospitalId?: string;
+};
 
 export type Hospital = {
   id: string;
@@ -67,6 +75,9 @@ const DUMMY_HOSPITALS: Hospital[] = [
 ];
 
 interface AppContextType {
+  user: User | null;
+  login: (user: User) => void;
+  logout: () => void;
   hospitals: Hospital[];
   updateHospital: (id: string, data: Partial<Hospital>) => void;
   registerHospital: (data: Omit<Hospital, 'id' | 'lastUpdated'>) => void;
@@ -75,7 +86,41 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
   const [hospitals, setHospitals] = useState<Hospital[]>(DUMMY_HOSPITALS);
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  // Rehydrate user from localStorage
+  useEffect(() => {
+    const savedUser = localStorage.getItem('medi_route_user');
+    if (savedUser) {
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch (e) {
+        console.error('Failed to parse saved user', e);
+      }
+    }
+    setIsInitialized(true);
+  }, []);
+
+  // Persist user to localStorage
+  useEffect(() => {
+    if (isInitialized) {
+      if (user) {
+        localStorage.setItem('medi_route_user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('medi_route_user');
+      }
+    }
+  }, [user, isInitialized]);
+
+  const login = (userData: User) => {
+    setUser(userData);
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
 
   const updateHospital = (id: string, data: Partial<Hospital>) => {
     setHospitals(current => current.map(h => 
@@ -93,7 +138,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AppContext.Provider value={{ hospitals, updateHospital, registerHospital }}>
+    <AppContext.Provider value={{ 
+      user, 
+      login, 
+      logout,
+      hospitals, 
+      updateHospital, 
+      registerHospital 
+    }}>
       {children}
     </AppContext.Provider>
   );

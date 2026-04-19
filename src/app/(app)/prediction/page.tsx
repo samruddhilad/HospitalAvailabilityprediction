@@ -29,8 +29,8 @@ export default function PredictionModule() {
   return (
     <div className={styles.page}>
       <div className={styles.header}>
-        <h2>MediRoute AI Engine</h2>
-        <p>Predictive analytics for hospital resource management and patient routing.</p>
+        <h2>Predictive Pulse: AI Engine</h2>
+        <p>Advanced clinical analytics for hospital resource management and intelligent routing.</p>
       </div>
 
       {recommended && (
@@ -84,7 +84,7 @@ export default function PredictionModule() {
             </div>
             
             <div className={styles.cardFooter}>
-              <span>Status: {p.predictionScore > 50 ? 'Optimal' : 'Overburdened'}</span>
+              <span>Resource Pulse: {p.predictionScore > 50 ? 'Optimal' : 'Overburdened'}</span>
             </div>
           </div>
         ))}
