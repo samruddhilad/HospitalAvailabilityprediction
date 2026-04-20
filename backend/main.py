@@ -318,4 +318,10 @@ def recommend_hospitals(lat: float, lon: float, specialization: str = "", limit:
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    import os
+    
+    # Render sets the PORT environment variable. Default to 8000 if not set.
+    port = int(os.environ.get("PORT", 8000))
+    
+    # reload=True is removed because it is not recommended for production deployments.
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
