@@ -75,7 +75,7 @@
 /* Grid Layout */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 2.5rem;
 }
 
@@ -155,4 +155,22 @@
   letter-spacing: 0.05em;
   color: var(--on-surface-variant);
   font-family: var(--font-mono);
+}
+
+@media (max-width: 768px) {
+  .recommendationCard {
+    padding: 2.5rem 1.5rem;
+  }
+  .recommendationCard h3 {
+    font-size: 1.75rem;
+  }
+  .aiText {
+    font-size: 1rem;
+  }
+  .header h2 {
+    font-size: 2rem;
+  }
+  .predictCard {
+    padding: 1.5rem;
+  }
 }

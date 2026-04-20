@@ -141,3 +141,20 @@
   font-family: var(--font-mono);
   flex-shrink: 0;
 }
+
+@media (max-width: 768px) {
+  .appointmentCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .apptActions {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .acceptBtn, .rejectBtn {
+    flex: 1;
+    text-align: center;
+  }
+}

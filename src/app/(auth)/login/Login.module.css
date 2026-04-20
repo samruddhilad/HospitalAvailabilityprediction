@@ -275,3 +275,16 @@
   background-color: var(--surface-container-high);
   transform: translateY(-2px);
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: 2.5rem 1.5rem;
+  }
+  .rolePicker, .demoGrid, .modeTabs {
+    grid-template-columns: 1fr;
+  }
+  .logoMark {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+}

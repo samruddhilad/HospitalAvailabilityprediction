@@ -220,3 +220,28 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+  .heroTitle {
+    font-size: 2rem;
+  }
+  .statCard {
+    padding: 1.5rem;
+  }
+  .hospitalRow {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hospitalRow span {
+    width: 100%;
+  }
+  .chartCard {
+    padding: 2rem 1.5rem;
+  }
+}

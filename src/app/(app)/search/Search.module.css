@@ -397,3 +397,22 @@
   background-color: rgba(186, 26, 26, 0.1);
   color: var(--error);
 }
+
+@media (max-width: 768px) {
+  .nearbyPanel {
+    padding: 1.5rem;
+  }
+  .filterBase {
+    padding: 1.5rem;
+  }
+  .mapContainer {
+    height: 300px;
+  }
+  .mapFloatCard {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    padding: 1.5rem;
+  }
+}
